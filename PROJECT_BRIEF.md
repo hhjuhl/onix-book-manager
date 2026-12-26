@@ -22,8 +22,12 @@ e-books. Others are welcome to use the plugin.
 Follows "DBK onix in 1.5" (25 June 2026): ONIX 3.1 with reference tags, price type 01 in DKK. `RecordReference` is the
 ISBN. DBK fetches covers from the shop, so cover images must be reachable without a bot check.
 
+DBK receives ONIX only through its API. DBK's guide says to deliver to `/onix/document/export/v3.1`, but DBK's own Postman
+collection fetches data from that address and delivers to `/onix/document/import/v3.1/file`. The plugin follows the
+collection. **This has not been tried with a real login.** A send counts as received when DBK answers 2xx; the
+documentation does not say whether DBK reports errors in single books later.
+
 ## Not built
 
-- Upload through Bogportalen's API. It requires a login from DBK.
 - Publizon. It uses ONIX 3.0 over FTP with other price types. A few titles are easier to enter in Publizon's own form.
 - Audiobooks.

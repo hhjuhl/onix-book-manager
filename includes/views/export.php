@@ -40,6 +40,7 @@ defined( 'ABSPATH' ) || exit;
 						<th scope="col"><?php esc_html_e( 'ISBN', 'onix-book-manager' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Price without VAT', 'onix-book-manager' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Status', 'onix-book-manager' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Last sent', 'onix-book-manager' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -53,11 +54,18 @@ defined( 'ABSPATH' ) || exit;
 							<td><?php echo esc_html( $edition->identifier() ); ?></td>
 							<td><?php echo '' === $edition->price_excluding_vat() ? '–' : wp_kses_post( wc_price( (float) $edition->price_excluding_vat() ) ); ?></td>
 							<td><?php OBM_Export::render_result( $edition ); ?></td>
+							<td><?php OBM_Export::render_sent( $edition ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
 			</table>
-			<p><button type="submit" class="button button-primary" <?php disabled( (bool) $settings_errors ); ?>><?php esc_html_e( 'Download ONIX file', 'onix-book-manager' ); ?></button></p>
+			<p>
+				<button type="submit" name="destination" value="bogportalen" class="button button-primary" <?php disabled( $settings_errors || ! OBM_Bogportalen_Api::is_configured() ); ?>><?php esc_html_e( 'Send to Bogportalen', 'onix-book-manager' ); ?></button>
+				<button type="submit" name="destination" value="file" class="button" <?php disabled( (bool) $settings_errors ); ?>><?php esc_html_e( 'Download ONIX file', 'onix-book-manager' ); ?></button>
+			</p>
+			<?php if ( ! OBM_Bogportalen_Api::is_configured() ) : ?>
+				<p><a href="<?php echo esc_url( OBM_Settings::url() ); ?>"><?php esc_html_e( 'Enter the API login from DBK to send books directly.', 'onix-book-manager' ); ?></a></p>
+			<?php endif; ?>
 		</form>
 	<?php endif; ?>
 </div>

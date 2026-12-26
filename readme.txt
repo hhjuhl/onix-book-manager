@@ -3,7 +3,7 @@ Contributors: hhjuhl
 Tags: woocommerce, books, onix, isbn, publishing
 Requires at least: 6.8
 Tested up to: 6.9
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -20,14 +20,21 @@ For small publishers that sell their own books in WooCommerce and report them to
 *   **Checks before export.** The export screen shows what each book is missing.
 *   **ONIX for Bogportalen.** The file follows DBK's ONIX specification 1.5, with prices without VAT in DKK.
 
-The plugin does not upload to Bogportalen, and it does not export e-books to Publizon.
+*   **Direct delivery.** Books are sent through DBK's API, and the export screen shows what has changed since.
+
+The plugin does not export e-books to Publizon.
+
+== External services ==
+
+When you press "Send to Bogportalen" or "Test the connection", the plugin contacts bogportalen.dk, run by DBK. It sends your API login, and for delivery the data of the selected books and the publisher's contact details from the settings. Nothing is sent at other times.
 
 == Installation ==
 
 1.  Upload the `onix-book-manager` folder to `/wp-content/plugins/` and activate the plugin.
 2.  Fill in **WooCommerce > Settings > Products > Books and ONIX**.
 3.  Convert products in the product list, or add a product of the type **Book**.
-4.  Go to **Products > ONIX export**, select books and download the file.
+4.  Enter the API login from DBK in the settings and test the connection.
+5.  Go to **Products > ONIX export**, select books and press **Send to Bogportalen**.
 
 == Frequently Asked Questions ==
 
@@ -44,6 +51,9 @@ Go to **Products > Attributes > Format > Configure terms**, open the format and 
 The settings are removed. Book data stays on the products.
 
 == Changelog ==
+
+= 0.3.0 =
+*   Send books directly to Bogportalen and see what has changed since.
 
 = 0.2.0 =
 *   ONIX 3.1 export for Bogportalen, a product type for books with one format, conversion of existing products and checks before export.

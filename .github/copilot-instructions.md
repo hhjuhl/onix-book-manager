@@ -8,7 +8,8 @@ Read [PROJECT_BRIEF.md](../PROJECT_BRIEF.md) first. It explains the decisions be
 - `includes/class-wc-product-book*.php`: the two product types. `OBM_Product_Types` registers them.
 - `OBM_Book`: read access to one edition, including inheritance and price without VAT.
 - `OBM_Validator`: what stops an export and what only gives a warning.
-- `OBM_Onix_Bogportalen`: writes the XML. `OBM_Export`: screen and download.
+- `OBM_Onix_Bogportalen`: writes the XML. `OBM_Export`: screen, delivery and download.
+- `OBM_Bogportalen_Api`: DBK's API. Tests simulate it with `pre_http_request`; never call the real one from tests.
 - `OBM_Product_Editor`: fields and saving. `OBM_Converter`: conversion of existing products.
 - `OBM_Setup`: attributes and format terms. `OBM_Settings`: settings. `OBM_Frontend`: rows in the shop.
 - `OBM_Codes` and `OBM_Thema`: code lists. `OBM_Identifier`: ISBN and ISSN.

@@ -69,6 +69,18 @@ class OBM_Onix_Bogportalen {
 	}
 
 	/**
+	 * Fingerprint of a product record. It ignores the header, which holds the time of export.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @param OBM_Book $book Edition.
+	 * @return string
+	 */
+	public function hash( OBM_Book $book ): string {
+		return md5( (string) strstr( $this->build( array( $book ) ), '<Product>' ) );
+	}
+
+	/**
 	 * Write a product record.
 	 *
 	 * @param OBM_Book $book Edition.

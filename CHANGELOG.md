@@ -3,6 +3,15 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Until 1.0.0, a minor version may change stored data or hooks.
 
+## [0.3.0] - 2026-12-26
+
+### Added
+
+- Send books directly to Bogportalen through DBK's API, which is the only delivery method DBK documents.
+- Settings for the API username and password, with a button that tests the connection. The password can be set
+  with the constant `OBM_BOGPORTALEN_PASSWORD` instead, and `OBM_BOGPORTALEN_URL` can point to a test site.
+- The export screen shows when each book was last sent and whether it has changed since.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

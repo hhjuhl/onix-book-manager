@@ -153,7 +153,7 @@ class OBM_Export_Test extends OBM_Test_Case {
 
 	private function assert_download_dies(): void {
 		try {
-			OBM_Export::download();
+			OBM_Export::handle();
 		} catch ( WPDieException $e ) {
 			$this->addToAssertionCount( 1 );
 			return;
