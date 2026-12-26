@@ -3,7 +3,7 @@ Contributors: hhjuhl
 Tags: woocommerce, books, onix, isbn, publishing
 Requires at least: 6.8
 Tested up to: 6.9
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -50,7 +50,14 @@ Go to **Products > Attributes > Format > Configure terms**, open the format and 
 
 The settings are removed. Book data stays on the products.
 
+= What happens while the plugin is deactivated? =
+
+Books with several formats are sold without a choice of format, possibly at the lowest price. Set them to draft first if the plugin will be off for a while. The formats return when the plugin is activated.
+
 == Changelog ==
+
+= 0.3.1 =
+*   Fixes for unpublished books on the export screen, changed ISBNs, removed authors, new formats and phones.
 
 = 0.3.0 =
 *   Send books directly to Bogportalen and see what has changed since.
@@ -61,6 +68,9 @@ The settings are removed. Book data stays on the products.
 See CHANGELOG.md for the full history.
 
 == Upgrade Notice ==
+
+= 0.3.1 =
+Fixes several problems in the editor and on the export screen. No action is needed.
 
 = 0.2.0 =
 Book data entered with 0.1.x is not carried over.

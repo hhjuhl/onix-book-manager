@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: ONIX Book Manager 0.3.0\n"
+"Project-Id-Version: ONIX Book Manager 0.3.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26T12:50:00+00:00\n"
-"PO-Revision-Date: 2026-12-26T13:08:37+00:00\n"
+"PO-Revision-Date: 2026-12-26T15:04:17+00:00\n"
 "Last-Translator: \n"
 "Language-Team: Dansk\n"
 "Language: da_DK\n"
@@ -43,24 +43,24 @@ msgstr ""
 msgid "https://kopula.dk"
 msgstr ""
 
-#: includes/class-obm-bogportalen-api.php:48
+#: includes/class-obm-bogportalen-api.php:71
 msgid "Enter the API username and password from DBK in the settings."
 msgstr "Indtast API-brugernavn og -adgangskode fra DBK i indstillingerne."
 
-#: includes/class-obm-bogportalen-api.php:60
+#: includes/class-obm-bogportalen-api.php:83
 msgid "Sign-in to Bogportalen failed."
 msgstr "Login til Bogportalen mislykkedes."
 
-#: includes/class-obm-bogportalen-api.php:68
+#: includes/class-obm-bogportalen-api.php:91
 msgid "Bogportalen answered the sign-in without a token."
 msgstr "Bogportalen svarede på login uden at give adgang."
 
-#: includes/class-obm-bogportalen-api.php:99
+#: includes/class-obm-bogportalen-api.php:122
 msgid "Bogportalen did not accept the file."
 msgstr "Bogportalen tog ikke imod filen."
 
 #. translators: %d: HTTP status code
-#: includes/class-obm-bogportalen-api.php:143
+#: includes/class-obm-bogportalen-api.php:164
 #, php-format
 msgid "Error code %d."
 msgstr "Fejlkode %d."
@@ -236,26 +236,62 @@ msgstr[0] ""
 msgstr[1] ""
 "%d blev sprunget over. Kun simple og variable varer kan konverteres."
 
-#: includes/class-obm-export.php:81 includes/class-obm-export.php:318
+#: includes/class-obm-export.php:81 includes/class-obm-export.php:378
 msgid "ONIX export"
 msgstr "ONIX-eksport"
 
-#: includes/class-obm-export.php:139
+#. translators: %d: number of books
+#: includes/class-obm-export.php:99
+#, php-format
+msgid "Books to send to Bogportalen: %d. Continue?"
+msgstr "Bøger, der sendes til Bogportalen: %d. Vil du fortsætte?"
+
+#. translators: %d: number of books
+#: includes/class-obm-export.php:101
+#, php-format
+msgid "Not published in the shop: %d."
+msgstr "Ikke udgivet i butikken: %d."
+
+#: includes/class-obm-export.php:102
+msgid "Sending…"
+msgstr "Sender…"
+
+#: includes/class-obm-export.php:109
+msgid ""
+"Books with several formats are sold without a choice of format while the "
+"plugin is off. Your data is kept. Deactivate anyway?"
+msgstr ""
+"Bøger med flere formater sælges uden valg af format, mens pluginet er slået "
+"fra. Jeres data bevares. Vil du deaktivere alligevel?"
+
+#. translators: %s: web address
+#: includes/class-obm-export.php:150
+#, php-format
+msgid "Test mode: books are sent to %s and not to the real Bogportalen."
+msgstr "Testtilstand: Bøger sendes til %s og ikke til den rigtige Bogportal."
+
+#: includes/class-obm-export.php:198
 msgid "Ready"
 msgstr "Klar"
 
-#: includes/class-obm-export.php:175
+#. translators: %s: a problem that does not stop the export
+#: includes/class-obm-export.php:208
+#, php-format
+msgid "Note: %s"
+msgstr "Bemærk: %s"
+
+#: includes/class-obm-export.php:235
 msgid "Choose at least one book."
 msgstr "Vælg mindst én bog."
 
 #. translators: %d: number of books
-#: includes/class-obm-export.php:208
+#: includes/class-obm-export.php:268
 #, php-format
 msgid "Bogportalen accepts at most %d books at a time."
 msgstr "Bogportalen tager højst imod %d bøger ad gangen."
 
 #. translators: %d: number of books
-#: includes/class-obm-export.php:221
+#: includes/class-obm-export.php:281
 #, php-format
 msgid "Bogportalen received %d book."
 msgid_plural "Bogportalen received %d books."
@@ -263,29 +299,29 @@ msgstr[0] "Bogportalen har modtaget %d bog."
 msgstr[1] "Bogportalen har modtaget %d bøger."
 
 #. translators: %s: reply from DBK
-#: includes/class-obm-export.php:225
+#: includes/class-obm-export.php:285
 #, php-format
 msgid "Reply from DBK: %s"
 msgstr "Svar fra DBK: %s"
 
-#: includes/class-obm-export.php:244
+#: includes/class-obm-export.php:304
 msgid "Changed since"
 msgstr "Ændret siden"
 
-#: includes/class-obm-export.php:258
+#: includes/class-obm-export.php:318
 msgid "You do not have permission to change the settings."
 msgstr "Du har ikke rettighed til at ændre indstillingerne."
 
-#: includes/class-obm-export.php:261
+#: includes/class-obm-export.php:321
 msgid "The connection to Bogportalen works."
 msgstr "Forbindelsen til Bogportalen virker."
 
-#: includes/class-obm-export.php:307
+#: includes/class-obm-export.php:367
 msgid "You do not have permission to export books."
 msgstr "Du har ikke rettighed til at eksportere bøger."
 
 #: includes/class-obm-frontend.php:64 includes/class-obm-product-editor.php:74
-#: includes/views/export.php:39
+#: includes/views/export.php:43 includes/views/export.php:63
 msgid "Format"
 msgstr "Format"
 
@@ -306,7 +342,8 @@ msgstr "Serie"
 msgid "ISSN"
 msgstr "ISSN"
 
-#: includes/class-obm-frontend.php:73 includes/views/export.php:40
+#: includes/class-obm-frontend.php:73 includes/views/export.php:44
+#: includes/views/export.php:64
 msgid "ISBN"
 msgstr "ISBN"
 
@@ -320,7 +357,7 @@ msgid "ISBN-13"
 msgstr "ISBN-13"
 
 #: includes/class-obm-product-editor.php:62
-#: includes/class-obm-settings.php:221 includes/class-obm-setup.php:167
+#: includes/class-obm-settings.php:221 includes/class-obm-setup.php:183
 msgid "Choose…"
 msgstr "Vælg…"
 
@@ -328,7 +365,7 @@ msgstr "Vælg…"
 msgid "Same as the settings"
 msgstr "Som i indstillingerne"
 
-#: includes/class-obm-product-editor.php:65 includes/views/export.php:38
+#: includes/class-obm-product-editor.php:65 includes/views/export.php:42
 msgid "Title"
 msgstr "Titel"
 
@@ -412,7 +449,8 @@ msgstr "Varegruppe"
 msgid "Sales"
 msgstr "Salg"
 
-#: includes/class-obm-product-editor.php:130 includes/views/export.php:42
+#: includes/class-obm-product-editor.php:130 includes/views/export.php:46
+#: includes/views/export.php:66
 msgid "Status"
 msgstr "Status"
 
@@ -457,11 +495,11 @@ msgstr "Fjern"
 msgid "Same as the book"
 msgstr "Som bogen"
 
-#: includes/class-obm-product-editor.php:434
+#: includes/class-obm-product-editor.php:459
 msgid "Bogportalen"
 msgstr "Bogportalen"
 
-#: includes/class-obm-product-editor.php:440
+#: includes/class-obm-product-editor.php:465
 msgid "Go to ONIX export"
 msgstr "Gå til ONIX-eksport"
 
@@ -591,15 +629,15 @@ msgstr ""
 "DBK udleverer brugernavn og adgangskode til API'et. De kan være andre end "
 "jeres eget login til Bogportalen."
 
-#: includes/class-obm-settings.php:268
+#: includes/class-obm-settings.php:271
 msgid "Test the connection"
 msgstr "Test forbindelsen"
 
-#: includes/class-obm-setup.php:140 includes/class-obm-setup.php:154
+#: includes/class-obm-setup.php:156 includes/class-obm-setup.php:170
 msgid "ONIX format"
 msgstr "ONIX-format"
 
-#: includes/class-obm-setup.php:171
+#: includes/class-obm-setup.php:187
 msgid "Used when books are exported to Bogportalen."
 msgstr "Bruges, når bøger eksporteres til Bogportalen."
 
@@ -666,44 +704,48 @@ msgstr "Prisen uden moms kan ikke beregnes. Kontrollér momsindstillingerne."
 msgid "Regular price is missing."
 msgstr "Normalpris mangler."
 
-#: includes/class-obm-validator.php:85
+#: includes/class-obm-validator.php:86
 msgid "Discount code is missing."
 msgstr "Rabatkode mangler."
 
 #: includes/class-obm-validator.php:88
+msgid "Discount code must be a single letter."
+msgstr "Rabatkoden skal være ét bogstav."
+
+#: includes/class-obm-validator.php:91
 msgid "ISSN is invalid. Check the digits."
 msgstr "ISSN er ugyldigt. Kontrollér cifrene."
 
-#: includes/class-obm-validator.php:91
+#: includes/class-obm-validator.php:94
 msgid "Series title is missing."
 msgstr "Serietitel mangler."
 
-#: includes/class-obm-validator.php:95
+#: includes/class-obm-validator.php:98
 msgid "Weight and dimensions are missing or look wrong."
 msgstr "Vægt og mål mangler eller ser forkerte ud."
 
-#: includes/class-obm-validator.php:111
+#: includes/class-obm-validator.php:114
 msgid "No author. Bogportalen recommends at least one."
 msgstr "Ingen forfatter. Bogportalen anbefaler mindst én."
 
-#: includes/class-obm-validator.php:114
+#: includes/class-obm-validator.php:117
 msgid "No cover image."
 msgstr "Intet forsidebillede."
 
-#: includes/class-obm-validator.php:117
+#: includes/class-obm-validator.php:120
 msgid "The dimensions look wrong and are left out. Check the unit."
 msgstr "Målene ser forkerte ud og udelades. Kontrollér enheden."
 
-#: includes/class-obm-validator.php:132
+#: includes/class-obm-validator.php:135
 msgid "Main Thema code is missing."
 msgstr "Primær Thema-kode mangler."
 
-#: includes/class-obm-validator.php:134
+#: includes/class-obm-validator.php:137
 msgid "Main Thema code must be a subject with at least two characters."
 msgstr "Den primære Thema-kode skal være et emne på mindst to tegn."
 
 #. translators: %s: Thema code
-#: includes/class-obm-validator.php:139
+#: includes/class-obm-validator.php:142
 #, php-format
 msgid "Thema code %s does not exist."
 msgstr "Thema-koden %s findes ikke."
@@ -712,15 +754,15 @@ msgstr "Thema-koden %s findes ikke."
 msgid "ONIX export to Bogportalen"
 msgstr "ONIX-eksport til Bogportalen"
 
-#: includes/views/export.php:18
+#: includes/views/export.php:22
 msgid "Finish the settings before you export:"
 msgstr "Udfyld indstillingerne, før du eksporterer:"
 
-#: includes/views/export.php:24
+#: includes/views/export.php:28
 msgid "Open settings"
 msgstr "Åbn indstillinger"
 
-#: includes/views/export.php:29
+#: includes/views/export.php:33
 msgid ""
 "There are no books yet. Select products in the product list and choose "
 "\"Convert to book\", or add a product of the type Book."
@@ -728,26 +770,30 @@ msgstr ""
 "Der er ingen bøger endnu. Markér varer på varelisten, og vælg \"Konvertér "
 "til bog\", eller opret en vare af typen Bog."
 
-#: includes/views/export.php:37
+#: includes/views/export.php:41
 msgid "Select all"
 msgstr "Vælg alle"
 
-#: includes/views/export.php:41
+#: includes/views/export.php:45 includes/views/export.php:65
 msgid "Price without VAT"
 msgstr "Pris uden moms"
 
-#: includes/views/export.php:43
+#: includes/views/export.php:47 includes/views/export.php:67
 msgid "Last sent"
 msgstr "Senest sendt"
 
-#: includes/views/export.php:63
+#: includes/views/export.php:61
+msgid "Show more details"
+msgstr "Vis flere detaljer"
+
+#: includes/views/export.php:73
 msgid "Send to Bogportalen"
 msgstr "Send til Bogportalen"
 
-#: includes/views/export.php:64
+#: includes/views/export.php:74
 msgid "Download ONIX file"
 msgstr "Hent ONIX-fil"
 
-#: includes/views/export.php:67
+#: includes/views/export.php:77
 msgid "Enter the API login from DBK to send books directly."
 msgstr "Indtast API-login fra DBK for at sende bøger direkte."

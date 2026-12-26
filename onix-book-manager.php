@@ -3,11 +3,12 @@
  * Plugin Name: ONIX Book Manager for WooCommerce
  * Plugin URI: https://github.com/hhjuhl/onix-book-manager
  * Description: Manage books and yearbooks in WooCommerce and export them as ONIX 3.1 for Bogportalen (DBK).
- * Version: 0.3.0
+ * Version: 0.3.1
  * Author: Hans Henrik Juhl
  * Author URI: https://kopula.dk
  * Text Domain: onix-book-manager
  * Domain Path: /languages
+ * Update URI: https://github.com/hhjuhl/onix-book-manager
  * Requires at least: 6.8
  * Tested up to: 6.9
  * Requires PHP: 8.0
@@ -22,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OBM_VERSION', '0.3.0' );
+define( 'OBM_VERSION', '0.3.1' );
 define( 'OBM_FILE', __FILE__ );
 define( 'OBM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OBM_URL', plugin_dir_url( __FILE__ ) );

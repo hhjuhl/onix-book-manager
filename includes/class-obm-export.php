@@ -83,7 +83,7 @@ class OBM_Export {
 	}
 
 	/**
-	 * Load styles.
+	 * Load styles and scripts.
 	 *
 	 * @since 0.2.0
 	 *
@@ -93,7 +93,61 @@ class OBM_Export {
 	public static function enqueue( $hook ): void {
 		if ( 'product_page_obm-export' === $hook ) {
 			wp_enqueue_style( 'obm-admin', OBM_URL . 'assets/css/obm-admin.css', array(), OBM_VERSION );
+			self::enqueue_script(
+				array(
+					/* translators: %d: number of books */
+					'confirm'     => __( 'Books to send to Bogportalen: %d. Continue?', 'onix-book-manager' ),
+					/* translators: %d: number of books */
+					'unpublished' => __( 'Not published in the shop: %d.', 'onix-book-manager' ),
+					'sending'     => __( 'Sending…', 'onix-book-manager' ),
+				)
+			);
+		} elseif ( 'plugins.php' === $hook && self::has_variable_books() ) {
+			self::enqueue_script(
+				array(
+					'plugin'     => plugin_basename( OBM_FILE ),
+					'deactivate' => __( 'Books with several formats are sold without a choice of format while the plugin is off. Your data is kept. Deactivate anyway?', 'onix-book-manager' ),
+				)
+			);
 		}
+	}
+
+	/**
+	 * Load the script with the texts it needs.
+	 *
+	 * @param array<string,string> $texts Texts.
+	 * @return void
+	 */
+	private static function enqueue_script( array $texts ): void {
+		wp_enqueue_script( 'obm-admin', OBM_URL . 'assets/js/obm-admin.js', array(), OBM_VERSION, true );
+		wp_localize_script( 'obm-admin', 'obmAdmin', $texts );
+	}
+
+	/**
+	 * Whether any book has several formats.
+	 *
+	 * @return bool
+	 */
+	private static function has_variable_books(): bool {
+		return array() !== wc_get_products(
+			array(
+				'type'   => OBM_Product_Types::VARIABLE,
+				'limit'  => 1,
+				'return' => 'ids',
+			)
+		);
+	}
+
+	/**
+	 * Tell that another site than the real Bogportalen is used.
+	 *
+	 * @since 0.3.1
+	 *
+	 * @return string
+	 */
+	public static function test_message(): string {
+		/* translators: %s: web address */
+		return sprintf( __( 'Test mode: books are sent to %s and not to the real Bogportalen.', 'onix-book-manager' ), OBM_Bogportalen_Api::url() );
 	}
 
 	/**
@@ -135,17 +189,23 @@ class OBM_Export {
 	 */
 	public static function render_result( OBM_Book $book ): void {
 		$errors = OBM_Validator::book_errors( $book );
+		if ( OBM_Codes::is_digital( $book->form() ) ) {
+			// Nothing is wrong with an e-book, so it is not shown as an error.
+			echo esc_html( implode( ' ', $errors ) );
+			return;
+		}
 		if ( ! $errors ) {
 			echo '<span class="obm-ready">' . esc_html__( 'Ready', 'onix-book-manager' ) . '</span>';
 		}
-		$warnings = OBM_Codes::is_digital( $book->form() ) ? array() : OBM_Validator::book_warnings( $book );
+		$warnings = OBM_Validator::book_warnings( $book );
 		if ( $errors || $warnings ) {
 			echo '<ul class="obm-problems">';
 			foreach ( $errors as $error ) {
 				echo '<li class="obm-error">' . esc_html( $error ) . '</li>';
 			}
 			foreach ( $warnings as $warning ) {
-				echo '<li class="obm-warning">' . esc_html( $warning ) . '</li>';
+				/* translators: %s: a problem that does not stop the export */
+				echo '<li class="obm-warning">' . esc_html( sprintf( __( 'Note: %s', 'onix-book-manager' ), $warning ) ) . '</li>';
 			}
 			echo '</ul>';
 		}

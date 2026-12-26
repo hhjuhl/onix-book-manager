@@ -13,6 +13,10 @@ defined( 'ABSPATH' ) || exit;
 <div class="wrap">
 	<h1><?php esc_html_e( 'ONIX export to Bogportalen', 'onix-book-manager' ); ?></h1>
 
+	<?php if ( OBM_Bogportalen_Api::is_test() ) : ?>
+		<div class="notice notice-info inline"><p><?php echo esc_html( OBM_Export::test_message() ); ?></p></div>
+	<?php endif; ?>
+
 	<?php if ( $settings_errors ) : ?>
 		<div class="notice notice-warning inline">
 			<p><strong><?php esc_html_e( 'Finish the settings before you export:', 'onix-book-manager' ); ?></strong></p>
@@ -28,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
 	<?php if ( ! $editions ) : ?>
 		<p><?php esc_html_e( 'There are no books yet. Select products in the product list and choose "Convert to book", or add a product of the type Book.', 'onix-book-manager' ); ?></p>
 	<?php else : ?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<form id="obm-export" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="obm_export">
 			<?php wp_nonce_field( 'obm_export' ); ?>
 			<table class="wp-list-table widefat fixed striped obm-table">
@@ -47,14 +51,20 @@ defined( 'ABSPATH' ) || exit;
 					<?php foreach ( $editions as $edition ) : ?>
 						<tr>
 							<th scope="row" class="check-column">
-								<input type="checkbox" name="ids[]" value="<?php echo esc_attr( (string) $edition->id() ); ?>" aria-label="<?php echo esc_attr( $edition->title() . ' ' . $edition->format_name() ); ?>" <?php disabled( (bool) OBM_Validator::book_errors( $edition ) ); ?>>
+								<input type="checkbox" name="ids[]" data-unpublished="<?php echo esc_attr( '' === $edition->unpublished_label() ? '0' : '1' ); ?>" value="<?php echo esc_attr( (string) $edition->id() ); ?>" aria-label="<?php echo esc_attr( $edition->title() . ' ' . $edition->format_name() ); ?>" <?php disabled( (bool) OBM_Validator::book_errors( $edition ) ); ?>>
 							</th>
-							<td class="column-primary"><a class="row-title" href="<?php echo esc_url( (string) get_edit_post_link( $edition->edit_id() ) ); ?>"><?php echo esc_html( $edition->title() ); ?></a></td>
-							<td><?php echo esc_html( $edition->format_name() ); ?></td>
-							<td><?php echo esc_html( $edition->identifier() ); ?></td>
-							<td><?php echo '' === $edition->price_excluding_vat() ? '–' : wp_kses_post( wc_price( (float) $edition->price_excluding_vat() ) ); ?></td>
-							<td><?php OBM_Export::render_result( $edition ); ?></td>
-							<td><?php OBM_Export::render_sent( $edition ); ?></td>
+							<td class="column-primary">
+								<a class="row-title" href="<?php echo esc_url( (string) get_edit_post_link( $edition->edit_id() ) ); ?>"><?php echo esc_html( $edition->title() ); ?></a>
+								<?php if ( '' !== $edition->unpublished_label() ) : ?>
+									— <span class="post-state"><?php echo esc_html( $edition->unpublished_label() ); ?></span>
+								<?php endif; ?>
+								<button type="button" class="toggle-row"><span class="screen-reader-text"><?php esc_html_e( 'Show more details', 'onix-book-manager' ); ?></span></button>
+							</td>
+							<td data-colname="<?php esc_attr_e( 'Format', 'onix-book-manager' ); ?>"><?php echo esc_html( $edition->format_name() ); ?></td>
+							<td data-colname="<?php esc_attr_e( 'ISBN', 'onix-book-manager' ); ?>"><?php echo esc_html( $edition->identifier() ); ?></td>
+							<td data-colname="<?php esc_attr_e( 'Price without VAT', 'onix-book-manager' ); ?>"><?php echo '' === $edition->price_excluding_vat() ? '–' : wp_kses_post( wc_price( (float) $edition->price_excluding_vat() ) ); ?></td>
+							<td data-colname="<?php esc_attr_e( 'Status', 'onix-book-manager' ); ?>"><?php OBM_Export::render_result( $edition ); ?></td>
+							<td data-colname="<?php esc_attr_e( 'Last sent', 'onix-book-manager' ); ?>"><?php OBM_Export::render_sent( $edition ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
