@@ -308,11 +308,18 @@ class OBM_Product_Editor {
 				$contributors[] = compact( 'role', 'first', 'last' );
 			}
 		}
+		$previous = $product->get_meta( '_obm_contributors' );
 		$product->update_meta_data( '_obm_contributors', $contributors );
-		self::sync_authors( $product, $contributors );
+
+		// Choosing a book type for an existing product reuses its data, like the bulk action does.
+		if ( ! in_array( WC_Product_Factory::get_product_type( $product->get_id() ), array( OBM_Product_Types::SINGLE, OBM_Product_Types::VARIABLE ), true ) ) {
+			OBM_Converter::prefill( $product );
+			OBM_Converter::prefill_formats( $product );
+		}
+		self::sync_authors( $product, is_array( $previous ) ? $previous : array() );
 
 		if ( $product instanceof WC_Product_Book ) {
-			self::sync_sku( $product );
+			self::sync_identifiers( $product );
 		}
 	}
 
@@ -328,12 +335,13 @@ class OBM_Product_Editor {
 	public static function save_variation( $variation, $loop ): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by WooCommerce before the hook.
 		$posted = isset( $_POST['obm_variation'][ $loop ] ) ? wc_clean( wp_unslash( $_POST['obm_variation'][ $loop ] ) ) : null;
-		if ( ! is_array( $posted ) ) {
-			return;
+		if ( is_array( $posted ) ) {
+			$fields = array_merge( ...array_values( self::fields() ) );
+			self::save_fields( $variation, $posted, array_intersect_key( $fields, array_flip( self::FORMAT_FIELDS ) ) );
 		}
-		$fields = array_merge( ...array_values( self::fields() ) );
-		self::save_fields( $variation, $posted, array_intersect_key( $fields, array_flip( self::FORMAT_FIELDS ) ) );
-		self::sync_sku( $variation );
+		if ( OBM_Product_Types::VARIABLE === WC_Product_Factory::get_product_type( $variation->get_parent_id() ) ) {
+			self::sync_identifiers( $variation );
+		}
 	}
 
 	/**
@@ -364,34 +372,46 @@ class OBM_Product_Editor {
 	}
 
 	/**
-	 * Use the ISBN as SKU, or the SKU as ISBN, when one of them is empty.
+	 * Store the ISBN without hyphens, and let the SKU follow it unless the SKU is the shop's own.
 	 *
 	 * @param WC_Product $product Book or format.
 	 * @return void
 	 */
-	private static function sync_sku( WC_Product $product ): void {
-		OBM_Converter::isbn_from_sku( $product );
-		$isbn = OBM_Identifier::normalize( (string) $product->get_global_unique_id( 'edit' ) );
-		if ( '' === $isbn || '' !== $product->get_sku( 'edit' ) ) {
-			return;
+	private static function sync_identifiers( WC_Product $product ): void {
+		// get_data() holds the values from before this save.
+		$saved = (string) $product->get_data()['global_unique_id'];
+		$old   = OBM_Identifier::normalize( $saved );
+		if ( '' === $old ) {
+			OBM_Converter::isbn_from_sku( $product );
 		}
+		$isbn = OBM_Identifier::normalize( (string) $product->get_global_unique_id( 'edit' ) );
+		$sku  = (string) $product->get_sku( 'edit' );
 		try {
-			$product->set_sku( $isbn );
+			if ( OBM_Identifier::is_ean13( $isbn ) && $isbn !== $product->get_global_unique_id( 'edit' ) ) {
+				// WooCommerce only finds duplicates that are written the same way.
+				$product->set_global_unique_id( $isbn );
+			}
+			if ( '' === $sku || ( '' !== $old && OBM_Identifier::normalize( $sku ) === $old ) ) {
+				$product->set_sku( $isbn );
+			}
 		} catch ( WC_Data_Exception $e ) {
 			WC_Admin_Meta_Boxes::add_error( $e->getMessage() );
+			if ( 'product_invalid_global_unique_id' === $e->getErrorCode() ) {
+				$product->set_global_unique_id( $saved );
+			}
 		}
 	}
 
 	/**
 	 * Mirror authors in the "Forfatter" attribute, so shoppers can browse by author.
 	 *
-	 * @param WC_Product $product      Book.
-	 * @param array      $contributors Contributors.
+	 * @param WC_Product $product  Book.
+	 * @param array      $previous Contributors before this save.
 	 * @return void
 	 */
-	private static function sync_authors( WC_Product $product, array $contributors ): void {
+	private static function sync_authors( WC_Product $product, array $previous ): void {
 		$ids = array();
-		foreach ( $contributors as $contributor ) {
+		foreach ( $product->get_meta( '_obm_contributors' ) as $contributor ) {
 			if ( 'A01' !== $contributor['role'] || ! taxonomy_exists( 'pa_forfatter' ) ) {
 				continue;
 			}
@@ -402,11 +422,16 @@ class OBM_Product_Editor {
 				$ids[] = (int) $term['term_id'];
 			}
 		}
+		$attributes = $product->get_attributes( 'edit' );
 		if ( ! $ids ) {
+			// Names typed directly on the attribute stay; names that came from the book data go.
+			if ( in_array( 'A01', array_column( $previous, 'role' ), true ) ) {
+				unset( $attributes['pa_forfatter'] );
+				$product->set_attributes( $attributes );
+			}
 			return;
 		}
-		$attributes = $product->get_attributes( 'edit' );
-		$attribute  = $attributes['pa_forfatter'] ?? new WC_Product_Attribute();
+		$attribute = $attributes['pa_forfatter'] ?? new WC_Product_Attribute();
 		if ( ! $attribute->get_id() ) {
 			$attribute->set_id( wc_attribute_taxonomy_id_by_name( 'pa_forfatter' ) );
 			$attribute->set_name( 'pa_forfatter' );

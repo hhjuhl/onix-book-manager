@@ -81,8 +81,11 @@ class OBM_Validator {
 		} elseif ( '' === $book->price_excluding_vat() ) {
 			$errors[] = __( 'Regular price is missing.', 'onix-book-manager' );
 		}
-		if ( '' === $book->get( 'discount_code' ) && '' === OBM_Settings::get( 'discount_code' ) ) {
+		$discount = '' !== $book->get( 'discount_code' ) ? $book->get( 'discount_code' ) : OBM_Settings::get( 'discount_code' );
+		if ( '' === $discount ) {
 			$errors[] = __( 'Discount code is missing.', 'onix-book-manager' );
+		} elseif ( ! preg_match( '/^[A-Z]$/i', $discount ) ) {
+			$errors[] = __( 'Discount code must be a single letter.', 'onix-book-manager' );
 		}
 		if ( '' !== $book->get( 'series_issn' ) && ! OBM_Identifier::is_issn( $book->get( 'series_issn' ) ) ) {
 			$errors[] = __( 'ISSN is invalid. Check the digits.', 'onix-book-manager' );

@@ -104,6 +104,19 @@ class OBM_Book {
 	}
 
 	/**
+	 * Label of the shop status, such as "Draft", or an empty string when the book is published.
+	 *
+	 * @since 0.3.1
+	 *
+	 * @return string
+	 */
+	public function unpublished_label(): string {
+		$status = $this->parent->get_status( 'edit' );
+		$object = 'publish' === $status ? null : get_post_status_object( $status );
+		return $object ? (string) $object->label : '';
+	}
+
+	/**
 	 * Title.
 	 *
 	 * @since 0.2.0

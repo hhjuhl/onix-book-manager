@@ -124,13 +124,7 @@ class OBM_Converter {
 		self::prefill( $book );
 		$book->save();
 
-		foreach ( $book instanceof WC_Product_Book_Variable ? $book->get_children() : array() as $variation_id ) {
-			$variation = wc_get_product( $variation_id );
-			if ( $variation ) {
-				self::isbn_from_sku( $variation );
-				$variation->save();
-			}
-		}
+		self::prefill_formats( $book );
 		return true;
 	}
 
@@ -162,6 +156,27 @@ class OBM_Converter {
 		}
 		if ( ! $book->get_meta( '_obm_publication_date' ) ) {
 			self::set( $book, 'publication_date', self::parse_date( self::attribute( $book, array( 'udgivelsesdato', 'udgivet' ) ) ) );
+		}
+	}
+
+	/**
+	 * Fill the empty ISBN of each format from its SKU.
+	 *
+	 * @since 0.3.1
+	 *
+	 * @param WC_Product $book Saved book.
+	 * @return void
+	 */
+	public static function prefill_formats( WC_Product $book ): void {
+		if ( ! $book instanceof WC_Product_Book_Variable ) {
+			return;
+		}
+		foreach ( $book->get_children() as $id ) {
+			$variation = wc_get_product( $id );
+			if ( $variation ) {
+				self::isbn_from_sku( $variation );
+				$variation->save();
+			}
 		}
 	}
 

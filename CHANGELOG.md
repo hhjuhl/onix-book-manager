@@ -3,6 +3,27 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Until 1.0.0, a minor version may change stored data or hooks.
 
+## [0.3.1] - 2026-12-26
+
+### Fixed
+
+- Unpublished books are marked on the export screen, and sending asks for confirmation.
+- The SKU follows when an ISBN is changed or removed. A SKU of your own is kept.
+- An author removed from the book data also disappears from the shop.
+- New books with several formats use "Format" for variations without an extra tick.
+- The export screen shows all details on phones.
+- Choosing a book type in the editor reuses existing data, like "Convert to book" does.
+- ISBNs are stored without hyphens, so the same ISBN cannot be used twice.
+- A discount code must be a single letter.
+- New formats with a known name are linked to an ONIX format at once.
+- Problems that do not stop the export are marked with a word and not only a colour, and e-books are not shown as errors.
+- The send button shows that sending is in progress and cannot be pressed twice.
+
+### Added
+
+- A message when books go to a test site, and a warning before the plugin is deactivated while books have several formats.
+- `Update URI`, so an unrelated plugin on wordpress.org cannot replace this one.
+
 ## [0.3.0] - 2026-12-26
 
 ### Added

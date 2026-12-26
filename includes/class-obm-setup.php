@@ -42,6 +42,7 @@ class OBM_Setup {
 		add_action( 'pa_format_add_form_fields', array( __CLASS__, 'render_add_field' ) );
 		add_action( 'pa_format_edit_form_fields', array( __CLASS__, 'render_edit_field' ) );
 		add_action( 'created_pa_format', array( __CLASS__, 'save_field' ) );
+		add_action( 'created_pa_format', array( __CLASS__, 'link_new_format' ), 20 );
 		add_action( 'edited_pa_format', array( __CLASS__, 'save_field' ) );
 	}
 
@@ -126,6 +127,21 @@ class OBM_Setup {
 		$name = (string) preg_replace( '/[^\p{L}]/u', '', mb_strtolower( $term->name ) );
 		if ( isset( self::KNOWN_FORMATS[ $name ] ) && ! get_term_meta( $term->term_id, 'obm_form', true ) ) {
 			update_term_meta( $term->term_id, 'obm_form', self::KNOWN_FORMATS[ $name ] );
+		}
+	}
+
+	/**
+	 * Link a new format when the name is known, also when it is added from the product editor.
+	 *
+	 * @since 0.3.1
+	 *
+	 * @param int $term_id Term ID.
+	 * @return void
+	 */
+	public static function link_new_format( $term_id ): void {
+		$term = get_term( $term_id, 'pa_format' );
+		if ( $term instanceof WP_Term ) {
+			self::link_known_format( $term );
 		}
 	}
 

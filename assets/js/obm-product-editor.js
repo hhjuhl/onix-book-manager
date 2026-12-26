@@ -38,9 +38,27 @@ jQuery( function ( $ ) {
 		}
 	}
 
+	/**
+	 * WooCommerce ticks "Used for variations" for its own variable products only. Do the same once for "Format".
+	 */
+	function useNewFormatForVariations() {
+		$box.find( '.woocommerce_attribute[data-taxonomy="pa_format"]' ).each( function () {
+			const $row = $( this );
+			if ( 'book_variable' === $type.val() && ! $row.data( 'obm-seen' ) ) {
+				$row.find( '.enable_variation input[type="checkbox"]' ).prop( 'checked', true ).trigger( 'change' );
+			}
+			$row.data( 'obm-seen', true );
+		} );
+	}
+
 	refresh();
+	// Saved rows keep the choice that was made.
+	$box.find( '.woocommerce_attribute' ).data( 'obm-seen', true );
 	$type.on( 'change', labelIsbn ).trigger( 'change' );
-	$( document.body ).on( 'woocommerce_added_attribute', refresh );
+	$( document.body ).on( 'woocommerce_added_attribute', function () {
+		refresh();
+		useNewFormatForVariations();
+	} );
 	$box.on( 'woocommerce_variations_loaded woocommerce_variations_added', refresh );
 	$( document ).on( 'ajaxComplete', function ( event, xhr, settings ) {
 		if ( /action=woocommerce_(add_attribute|save_attributes|load_variations)/.test( String( settings.data ) ) ) {

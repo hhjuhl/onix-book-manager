@@ -22,6 +22,7 @@ class OBM_Bogportalen_Api {
 	 */
 	public const MAX_PRODUCTS = 2000;
 
+	private const LIVE_URL    = 'https://bogportalen.dk';
 	private const LOGIN_PATH  = '/dwapi/users/authenticate';
 	private const IMPORT_PATH = '/onix/document/import/v3.1/file';
 
@@ -34,6 +35,28 @@ class OBM_Bogportalen_Api {
 	 */
 	public static function is_configured(): bool {
 		return '' !== OBM_Settings::get( 'api_user' ) && '' !== OBM_Settings::api_password();
+	}
+
+	/**
+	 * Address of Bogportalen. DBK's test site can be set in wp-config.php.
+	 *
+	 * @since 0.3.1
+	 *
+	 * @return string
+	 */
+	public static function url(): string {
+		return defined( 'OBM_BOGPORTALEN_URL' ) ? untrailingslashit( OBM_BOGPORTALEN_URL ) : self::LIVE_URL;
+	}
+
+	/**
+	 * Whether another site than the real Bogportalen is used.
+	 *
+	 * @since 0.3.1
+	 *
+	 * @return bool
+	 */
+	public static function is_test(): bool {
+		return self::LIVE_URL !== self::url();
 	}
 
 	/**
@@ -111,10 +134,8 @@ class OBM_Bogportalen_Api {
 	 * @return string|WP_Error Response body, or an error.
 	 */
 	private static function post( string $path, array $headers, string $body, string $failure ) {
-		// DBK's test site can be set in wp-config.php.
-		$base     = defined( 'OBM_BOGPORTALEN_URL' ) ? untrailingslashit( OBM_BOGPORTALEN_URL ) : 'https://bogportalen.dk';
 		$response = wp_remote_post(
-			$base . $path,
+			self::url() . $path,
 			array(
 				'headers'     => $headers,
 				'body'        => $body,

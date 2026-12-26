@@ -264,6 +264,9 @@ class OBM_Settings {
 	 */
 	private static function access_description(): string {
 		$text = esc_html__( 'DBK hands out the username and password for the API. They may differ from your own login to Bogportalen.', 'onix-book-manager' );
+		if ( class_exists( 'OBM_Export' ) && OBM_Bogportalen_Api::is_test() ) {
+			$text .= '</p><p><strong>' . esc_html( OBM_Export::test_message() ) . '</strong>';
+		}
 		if ( class_exists( 'OBM_Export' ) && OBM_Bogportalen_Api::is_configured() ) {
 			$text .= '</p><p><a class="button" href="' . esc_url( OBM_Export::test_url() ) . '">' . esc_html__( 'Test the connection', 'onix-book-manager' ) . '</a>';
 		}
