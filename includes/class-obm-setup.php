@@ -89,7 +89,9 @@ class OBM_Setup {
 			}
 		}
 		foreach ( $terms as $term ) {
-			self::link_known_format( $term );
+			if ( $term instanceof WP_Term ) {
+				self::link_known_format( $term );
+			}
 		}
 	}
 
@@ -113,7 +115,7 @@ class OBM_Setup {
 		}
 		// WooCommerce registers new attributes on the next request, but the terms are needed now.
 		if ( ! taxonomy_exists( 'pa_' . $slug ) ) {
-			register_taxonomy( 'pa_' . $slug, array( 'product' ) );
+			register_taxonomy( 'pa_' . sanitize_key( $slug ), array( 'product' ) );
 		}
 	}
 

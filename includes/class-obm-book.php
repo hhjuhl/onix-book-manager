@@ -113,7 +113,21 @@ class OBM_Book {
 	public function unpublished_label(): string {
 		$status = $this->parent->get_status( 'edit' );
 		$object = 'publish' === $status ? null : get_post_status_object( $status );
-		return $object ? (string) $object->label : '';
+		if ( $object ) {
+			return (string) $object->label;
+		}
+		return $this->is_enabled() ? '' : __( 'Format is disabled', 'onix-book-manager' );
+	}
+
+	/**
+	 * Whether the format is enabled. A book with one format always is.
+	 *
+	 * @since 0.3.2
+	 *
+	 * @return bool
+	 */
+	public function is_enabled(): bool {
+		return $this->product === $this->parent || 'publish' === $this->product->get_status( 'edit' );
 	}
 
 	/**
@@ -194,6 +208,18 @@ class OBM_Book {
 	}
 
 	/**
+	 * Keywords. DBK wants each of them on its own.
+	 *
+	 * @since 0.3.2
+	 *
+	 * @return string[]
+	 */
+	public function keywords(): array {
+		$keywords = array_map( 'trim', explode( ',', str_replace( ';', ',', $this->get( 'keywords' ) ) ) );
+		return array_values( array_unique( array_diff( $keywords, array( '' ) ) ) );
+	}
+
+	/**
 	 * Publication date as YYYYMMDD, or an empty string.
 	 *
 	 * @since 0.2.0
@@ -256,8 +282,17 @@ class OBM_Book {
 	 * @return array{time:int,hash:string}|null
 	 */
 	public function sent(): ?array {
-		$sent = $this->product->get_meta( '_obm_sent' );
+		$sent = $this->product->get_meta( self::sent_key() );
 		return is_array( $sent ) && isset( $sent['time'], $sent['hash'] ) ? $sent : null;
+	}
+
+	/**
+	 * Meta key of the last delivery. Deliveries to a test site do not count as sent to Bogportalen.
+	 *
+	 * @return string
+	 */
+	private static function sent_key(): string {
+		return OBM_Bogportalen_Api::is_test() ? '_obm_sent_test' : '_obm_sent';
 	}
 
 	/**
@@ -270,7 +305,7 @@ class OBM_Book {
 	 */
 	public function mark_sent( string $hash ): void {
 		$this->product->update_meta_data(
-			'_obm_sent',
+			self::sent_key(),
 			array(
 				'time' => time(),
 				'hash' => $hash,

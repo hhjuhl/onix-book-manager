@@ -93,7 +93,6 @@ class OBM_Onix_Bogportalen {
 		$this->element( 'RecordSourceType', '01' );
 		$this->element( 'RecordSourceName', OBM_Settings::get( 'publisher' ) );
 
-		$this->identifier( 'ProductIdentifier', 'ProductIDType', '01', OBM_Settings::get( 'dbk_customer' ), self::DBK_SCHEME );
 		$this->identifier( 'ProductIdentifier', 'ProductIDType', '03', $id );
 		if ( OBM_Identifier::is_isbn13( $id ) ) {
 			$this->identifier( 'ProductIdentifier', 'ProductIDType', '15', $id );
@@ -231,12 +230,12 @@ class OBM_Onix_Bogportalen {
 				}
 			);
 		}
-		if ( '' !== $book->get( 'keywords' ) ) {
+		foreach ( $book->keywords() as $keyword ) {
 			$this->group(
 				'Subject',
-				function () use ( $book ): void {
+				function () use ( $keyword ): void {
 					$this->element( 'SubjectSchemeIdentifier', '20' );
-					$this->element( 'SubjectHeadingText', implode( '; ', array_filter( array_map( 'trim', (array) preg_split( '/[;,]/', $book->get( 'keywords' ) ) ) ) ) );
+					$this->element( 'SubjectHeadingText', $keyword );
 				}
 			);
 		}

@@ -20,7 +20,8 @@ e-books. Others are welcome to use the plugin.
 ## Bogportalen
 
 Follows "DBK onix in 1.5" (25 June 2026): ONIX 3.1 with reference tags, price type 01 in DKK. `RecordReference` is the
-ISBN. DBK fetches covers from the shop, so cover images must be reachable without a bot check.
+ISBN. The product identifiers are only the EAN and ISBN: DBK's example also has a "FondenDBK ID" for the product, which the
+plugin does not know. DBK fetches covers from the shop, so cover images must be reachable without a bot check.
 
 DBK receives ONIX only through its API. DBK's guide says to deliver to `/onix/document/export/v3.1`, but DBK's own Postman
 collection fetches data from that address and delivers to `/onix/document/import/v3.1/file`. The plugin follows the

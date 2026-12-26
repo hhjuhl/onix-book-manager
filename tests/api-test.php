@@ -106,8 +106,31 @@ class OBM_Api_Test extends OBM_Test_Case {
 		$this->assertFalse( get_option( 'obm_api_password' ) );
 	}
 
+	public function test_password_is_not_in_the_rest_api(): void {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$settings = rest_do_request( new WP_REST_Request( 'GET', '/wc/v3/settings/products' ) )->get_data();
+		$this->assertContains( 'obm_publisher', array_column( $settings, 'id' ) );
+		$this->assertStringNotContainsString( 'p<a>', wp_json_encode( $settings, JSON_UNESCAPED_SLASHES ) );
+		$this->assertSame( 404, rest_do_request( new WP_REST_Request( 'GET', '/wc/v3/settings/products/obm_api_password' ) )->get_status() );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_test_deliveries_do_not_count_as_sent(): void {
+		$book = $this->yearbook();
+		define( 'OBM_BOGPORTALEN_URL', 'https://test.example.org/' );
+		$this->replies = array( array( 200, '"abc"' ), array( 200, '' ) );
+		$this->assertIsString( OBM_Export::send( array( $book->get_id() ) ) );
+		$book = wc_get_product( $book->get_id() );
+		$this->assertSame( 'https://test.example.org/dwapi/users/authenticate', $this->requests[0][0] );
+		$this->assertFalse( $book->meta_exists( '_obm_sent' ) );
+		$this->assertTrue( $book->meta_exists( '_obm_sent_test' ) );
+	}
+
 	public function test_copies_are_not_marked_as_sent(): void {
-		$this->assertContains( '_obm_sent', apply_filters( 'woocommerce_duplicate_product_exclude_meta', array(), array() ) );
+		$this->assertContains( '_obm_sent_test', apply_filters( 'woocommerce_duplicate_product_exclude_meta', array(), array() ) );
 	}
 
 	private function sent_column( int $id ): string {

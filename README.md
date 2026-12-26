@@ -34,6 +34,7 @@ composer install
 bin/install-tests.sh
 WP_DB_NAME=obm_tests WP_DB_USER=root WP_DB_PASSWORD= composer test
 composer lint
+composer analyse
 ```
 
 ### Versioner
@@ -49,4 +50,5 @@ En test fejler, hvis numrene ikke stemmer overens.
 
 ## Licens
 
-GPLv3
+GPLv3 for pluginets egen kode. `assets/thema_da.json` er den danske udgave af Thema 1.6 fra
+[EDItEUR](https://www.editeur.org/151/Thema/) og hører under EDItEURs egne vilkår.

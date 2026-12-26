@@ -3,7 +3,7 @@ Contributors: hhjuhl
 Tags: woocommerce, books, onix, isbn, publishing
 Requires at least: 6.8
 Tested up to: 6.9
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -27,6 +27,10 @@ The plugin does not export e-books to Publizon.
 == External services ==
 
 When you press "Send to Bogportalen" or "Test the connection", the plugin contacts bogportalen.dk, run by DBK. It sends your API login, and for delivery the data of the selected books and the publisher's contact details from the settings. Nothing is sent at other times.
+
+== Credits ==
+
+`assets/thema_da.json` is the Danish edition of the Thema subject categories, version 1.6, published by EDItEUR (https://www.editeur.org/151/Thema/). It is EDItEUR's work and not covered by the GPL license of the plugin.
 
 == Installation ==
 
@@ -56,6 +60,10 @@ Books with several formats are sold without a choice of format, possibly at the 
 
 == Changelog ==
 
+= 0.3.2 =
+*   Security: the password for DBK's API can no longer be read through WooCommerce's REST API.
+*   Fixes for keywords, product identifiers, copied books, disabled formats and test deliveries.
+
 = 0.3.1 =
 *   Fixes for unpublished books on the export screen, changed ISBNs, removed authors, new formats and phones.
 
@@ -68,6 +76,9 @@ Books with several formats are sold without a choice of format, possibly at the 
 See CHANGELOG.md for the full history.
 
 == Upgrade Notice ==
+
+= 0.3.2 =
+Security fix. Change your API password at DBK if others have had API keys to your shop.
 
 = 0.3.1 =
 Fixes several problems in the editor and on the export screen. No action is needed.

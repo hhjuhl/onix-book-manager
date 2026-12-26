@@ -28,6 +28,7 @@ jobs:
       - run: composer install --no-progress
       - run: bin/install-tests.sh
       - run: composer lint
+      - run: composer analyse
       - run: composer test
         env:
           WP_DB_PASSWORD: root
