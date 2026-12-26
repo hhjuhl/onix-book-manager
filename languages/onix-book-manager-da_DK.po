@@ -1,174 +1,659 @@
-# Danish translation for ONIX Book Manager
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: ONIX Book Manager 1.7.0\n"
+"Project-Id-Version: ONIX Book Manager 0.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26T12:50:00+00:00\n"
+"PO-Revision-Date: 2026-12-26T12:50:00+00:00\n"
+"Last-Translator: \n"
+"Language-Team: Dansk\n"
 "Language: da_DK\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2026-02-09 16:22+0000\n"
-"Language-Team: Dansk\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Loco https://localise.biz/"
+"X-Generator: Loco https://localise.biz/\n"
 
-#: includes/views/admin-export-view.php:62
-msgctxt "%d is amount of books ready for export"
-msgid "Items ready for export: %d"
-msgstr "Varer som er klar til eksport"
-
-#: includes/views/admin-export-view.php:17
-msgid "Actions"
-msgstr "Handlinger"
-
-#. Description of the plugin
-msgid ""
-"Add book product type, manage book metadata and export to ONIX 3.1 format."
-msgstr ""
-
-#: includes/class-obm-product.php:216
-msgid "Book (Multi-Format)"
-msgstr "Bog (Flere formater)"
-
-#: includes/class-obm-product.php:314
-msgid "Book Metadata"
-msgstr "Bogens metadata"
-
-#: includes/class-obm-product.php:347
-msgid "Browse Thema Categories"
-msgstr "Gennemse Thema-kategorier"
-
-#: includes/views/admin-export-view.php:61
-msgid "Bulk Export"
-msgstr "Samlet eksport"
-
-#: includes/views/admin-export-view.php:65
-#| msgid "Download Full ONIX 3.0 Feed"
-msgid "Download Full ONIX Feed"
-msgstr "Hent komplet ONIX-feed"
-
-#: includes/class-obm-product.php:161
-msgid "Download ONIX XML"
-msgstr "Hent ONIX XML"
-
-#: includes/class-obm-product.php:207
-msgid "E-book"
-msgstr "E-bog"
-
-#: includes/views/admin-export-view.php:49
-msgid "Edit"
-msgstr "Rediger"
-
-#: includes/class-obm-admin.php:64 includes/class-obm-product.php:247
-msgid "Export as ONIX"
-msgstr "Eksporter som ONIX"
-
-#: includes/class-obm-product.php:167
-msgid "Export failed: Missing ISBN/SKU."
-msgstr ""
-
-#. Author of the plugin
-msgid "Hans Henrik Juhl"
-msgstr ""
-
-#: includes/class-obm-product.php:207
-msgid "Hardback"
-msgstr ""
-
-#. Author URI of the plugin
-msgid "https://kopula.dk"
-msgstr ""
-
-#: includes/class-obm-product.php:277
-msgid "Inherited from book metadata tab"
-msgstr ""
-
-#: includes/class-obm-product.php:98 includes/views/admin-export-view.php:15
-msgid "ISBN"
-msgstr "ISBN"
-
-#: includes/class-obm-product.php:331
-msgid "ISBN-13"
-msgstr "ISBN-13"
-
-#: includes/class-obm-admin.php:53
-msgid "Missing \"Forfatter\" attribute."
-msgstr "Mangler \"Forfatter\"-egenskab."
-
-#: includes/class-obm-admin.php:47
-msgid "Missing \"Format\" attribute."
-msgstr "Mangler \"Format\"-egenskab."
-
-#: includes/class-obm-admin.php:41
-msgid "Missing ISBN/SKU."
-msgstr "Mangler ISBN/SKU."
-
-#: includes/views/admin-export-view.php:55
-msgid "No books found."
-msgstr "Ingen bøger fundet."
-
-#: includes/class-obm-product.php:368
-msgid "Note: »Author« and »Format« is set using the Attributes panel"
-msgstr ""
-
-#: includes/class-obm-product.php:363
-msgid "Number of Pages"
-msgstr ""
-
-#: includes/class-obm-product.php:326
-msgid "ONIX Bibliographic Data"
-msgstr ""
-
-#. Name of the plugin
+#. Plugin Name of the plugin
+#: onix-book-manager.php:3
 msgid "ONIX Book Manager for WooCommerce"
 msgstr "ONIX Book Manager for WooCommerce"
 
-#: includes/class-obm-admin.php:13 includes/class-obm-admin.php:14
-msgid "ONIX Export"
-msgstr "ONIX-eksport"
-
-#: includes/views/admin-export-view.php:9
-msgid "ONIX Export Manager"
-msgstr "Administration af ONIX-eksport"
-
-#: includes/class-obm-product.php:160
-msgid "ONIX XML Export for this variant"
+#. Plugin URI of the plugin
+#: onix-book-manager.php:4
+msgid "https://github.com/hhjuhl/onix-book-manager"
 msgstr ""
 
-#: includes/class-obm-product.php:110
-msgid "Page Count"
-msgstr "Sideantal"
+#. Description of the plugin
+#: onix-book-manager.php:5
+msgid ""
+"Manage books and yearbooks in WooCommerce and export them as ONIX 3.1 for "
+"Bogportalen (DBK)."
+msgstr ""
+"Administrér bøger og årsskrifter i WooCommerce, og eksportér dem som ONIX "
+"3.1 til Bogportalen (DBK)."
 
-#: includes/class-obm-product.php:207
+#. Author of the plugin
+#: onix-book-manager.php:7
+msgid "Hans Henrik Juhl"
+msgstr ""
+
+#. Author URI of the plugin
+#: onix-book-manager.php:8
+msgid "https://kopula.dk"
+msgstr ""
+
+#: includes/class-obm-codes.php:26
 msgid "Paperback"
 msgstr "Paperback"
 
-#: includes/class-obm-product.php:106 includes/class-obm-product.php:355
-msgid "Publication Date"
-msgstr ""
+#: includes/class-obm-codes.php:27
+msgid "Paperback with flaps"
+msgstr "Paperback med flapper"
 
-#: includes/class-obm-product.php:102 includes/class-obm-product.php:337
+#: includes/class-obm-codes.php:28
+msgid "Hardback"
+msgstr "Hardback"
+
+#: includes/class-obm-codes.php:29
+msgid "Hardback with dust jacket"
+msgstr "Hardback med smudsomslag"
+
+#: includes/class-obm-codes.php:30
+msgid "Booklet, stapled"
+msgstr "Klammehæftet"
+
+#: includes/class-obm-codes.php:31
+msgid "Spiral bound"
+msgstr "Spiralryg"
+
+#: includes/class-obm-codes.php:32
+msgid "Board book"
+msgstr "Papbog"
+
+#: includes/class-obm-codes.php:33
+msgid "Book, binding unspecified"
+msgstr "Bog, uspecificeret indbinding"
+
+#: includes/class-obm-codes.php:34
+msgid "E-book (EPUB)"
+msgstr "E-bog (EPUB)"
+
+#: includes/class-obm-codes.php:35
+msgid "E-book (PDF)"
+msgstr "E-bog (PDF)"
+
+#: includes/class-obm-codes.php:60
+msgid "Author"
+msgstr "Forfatter"
+
+#: includes/class-obm-codes.php:61
+msgid "Editor"
+msgstr "Redaktør"
+
+#: includes/class-obm-codes.php:62
+msgid "Translator"
+msgstr "Oversætter"
+
+#: includes/class-obm-codes.php:63
+msgid "Illustrator"
+msgstr "Illustrator"
+
+#: includes/class-obm-codes.php:64
+msgid "Photographer"
+msgstr "Fotograf"
+
+#: includes/class-obm-codes.php:65
+msgid "Foreword"
+msgstr "Forord"
+
+#: includes/class-obm-codes.php:66
+msgid "Cover design"
+msgstr "Omslag"
+
+#: includes/class-obm-codes.php:79
+msgid "Danish"
+msgstr "Dansk"
+
+#: includes/class-obm-codes.php:80
+msgid "English"
+msgstr "Engelsk"
+
+#: includes/class-obm-codes.php:81
+msgid "German"
+msgstr "Tysk"
+
+#: includes/class-obm-codes.php:82
+msgid "Norwegian"
+msgstr "Norsk"
+
+#: includes/class-obm-codes.php:83
+msgid "Swedish"
+msgstr "Svensk"
+
+#: includes/class-obm-codes.php:98
+msgid "Forthcoming"
+msgstr "Kommende"
+
+#: includes/class-obm-codes.php:99
+msgid "Active, available"
+msgstr "Aktiv, kan leveres"
+
+#: includes/class-obm-codes.php:100
+msgid "Active, print on demand"
+msgstr "Aktiv, print on demand"
+
+#: includes/class-obm-codes.php:101
+msgid "Active, reprint under way"
+msgstr "Aktiv, genoptryk på vej"
+
+#: includes/class-obm-codes.php:102
+msgid "Active, not available"
+msgstr "Aktiv, kan ikke skaffes"
+
+#: includes/class-obm-codes.php:103
+msgid "Active, another edition available"
+msgstr "Aktiv, findes i en anden udgave"
+
+#: includes/class-obm-codes.php:104
+msgid "Active, sold only by the publisher"
+msgstr "Aktiv, sælges kun af forlaget"
+
+#: includes/class-obm-codes.php:105
+msgid "Out of print"
+msgstr "Udgået"
+
+#: includes/class-obm-codes.php:106
+msgid "Sales stopped temporarily"
+msgstr "Midlertidigt salgsstop"
+
+#: includes/class-obm-codes.php:107
+msgid "Sales stopped permanently"
+msgstr "Permanent salgsstop"
+
+#: includes/class-obm-codes.php:108
+msgid "Hidden, forthcoming"
+msgstr "Skjult, kommende"
+
+#: includes/class-obm-codes.php:109
+msgid "Hidden, available"
+msgstr "Skjult, kan leveres"
+
+#: includes/class-obm-codes.php:110
+msgid "Hidden, print on demand"
+msgstr "Skjult, print on demand"
+
+#: includes/class-obm-codes.php:111
+msgid "Hidden, inactive"
+msgstr "Skjult, inaktiv"
+
+#: includes/class-obm-codes.php:112
+msgid "Created by mistake"
+msgstr "Oprettet ved en fejl"
+
+#: includes/class-obm-converter.php:43
+msgid "Convert to book"
+msgstr "Konvertér til bog"
+
+#. translators: %d: number of products
+#: includes/class-obm-converter.php:93
+#, php-format
+msgid "%d product is now a book."
+msgid_plural "%d products are now books."
+msgstr[0] "%d vare er nu en bog."
+msgstr[1] "%d varer er nu bøger."
+
+#. translators: %d: number of products
+#: includes/class-obm-converter.php:99
+#, php-format
+msgid "%d was skipped. Only simple and variable products can be converted."
+msgid_plural ""
+"%d were skipped. Only simple and variable products can be converted."
+msgstr[0] ""
+"%d blev sprunget over. Kun simple og variable varer kan konverteres."
+msgstr[1] ""
+"%d blev sprunget over. Kun simple og variable varer kan konverteres."
+
+#: includes/class-obm-export.php:52 includes/class-obm-export.php:171
+msgid "ONIX export"
+msgstr "ONIX-eksport"
+
+#: includes/class-obm-export.php:110
+msgid "Ready"
+msgstr "Klar"
+
+#: includes/class-obm-export.php:148
+msgid "Choose at least one book."
+msgstr "Vælg mindst én bog."
+
+#: includes/class-obm-export.php:163
+msgid "You do not have permission to export books."
+msgstr "Du har ikke rettighed til at eksportere bøger."
+
+#: includes/class-obm-frontend.php:63 includes/class-obm-product-editor.php:74
+#: includes/views/export.php:39
+msgid "Format"
+msgstr "Format"
+
+#: includes/class-obm-frontend.php:68 includes/class-obm-product-editor.php:79
+msgid "Number of pages"
+msgstr "Sideantal"
+
+#: includes/class-obm-frontend.php:69 includes/class-obm-product-editor.php:83
+msgid "Publication date"
+msgstr "Udgivelsesdato"
+
+#: includes/class-obm-frontend.php:70
+msgid "Series"
+msgstr "Serie"
+
+#: includes/class-obm-frontend.php:71
+#: includes/class-obm-product-editor.php:109
+msgid "ISSN"
+msgstr "ISSN"
+
+#: includes/class-obm-frontend.php:72 includes/views/export.php:40
+msgid "ISBN"
+msgstr "ISBN"
+
+#: includes/class-obm-frontend.php:73
+#: includes/class-obm-product-editor.php:113
+msgid "Subjects"
+msgstr "Emner"
+
+#: includes/class-obm-product-editor.php:53
+msgid "ISBN-13"
+msgstr "ISBN-13"
+
+#: includes/class-obm-product-editor.php:62
+#: includes/class-obm-settings.php:176 includes/class-obm-setup.php:167
+msgid "Choose…"
+msgstr "Vælg…"
+
+#: includes/class-obm-product-editor.php:63
+msgid "Same as the settings"
+msgstr "Som i indstillingerne"
+
+#: includes/class-obm-product-editor.php:65 includes/views/export.php:38
+msgid "Title"
+msgstr "Titel"
+
+#: includes/class-obm-product-editor.php:67
+msgid "Title for bookshops"
+msgstr "Titel til boghandlere"
+
+#: includes/class-obm-product-editor.php:68
+msgid "Only needed when the product name differs from the title of the book."
+msgstr "Kun nødvendig, når varens navn afviger fra bogens titel."
+
+#: includes/class-obm-product-editor.php:70
+msgid "Subtitle"
+msgstr "Undertitel"
+
+#: includes/class-obm-product-editor.php:72
+msgid "Edition"
+msgstr "Udgave"
+
+#: includes/class-obm-product-editor.php:87
+msgid "Edition number"
+msgstr "Udgavenummer"
+
+#: includes/class-obm-product-editor.php:92
+msgid "Print run number"
+msgstr "Oplagsnummer"
+
+#: includes/class-obm-product-editor.php:97
+msgid "Language"
+msgstr "Sprog"
+
+#: includes/class-obm-product-editor.php:101
+msgid "Translated from"
+msgstr "Oversat fra"
+
+#: includes/class-obm-product-editor.php:102
+msgid "Not a translation"
+msgstr "Ikke en oversættelse"
+
+#: includes/class-obm-product-editor.php:105
+msgid "Series or yearbook"
+msgstr "Serie eller årsskrift"
+
+#: includes/class-obm-product-editor.php:106
+msgid "Series title"
+msgstr "Serietitel"
+
+#: includes/class-obm-product-editor.php:107
+msgid "Number in the series"
+msgstr "Nummer i serien"
+
+#: includes/class-obm-product-editor.php:115
+msgid "Main Thema code"
+msgstr "Primær Thema-kode"
+
+#: includes/class-obm-product-editor.php:116
+msgid "Find Thema codes"
+msgstr "Find Thema-koder"
+
+#: includes/class-obm-product-editor.php:119
+msgid "More Thema codes"
+msgstr "Flere Thema-koder"
+
+#: includes/class-obm-product-editor.php:120
+msgid "Separate codes with commas."
+msgstr "Adskil koder med komma."
+
+#: includes/class-obm-product-editor.php:123
+msgid "Keywords"
+msgstr "Emneord"
+
+#: includes/class-obm-product-editor.php:124
+msgid "Separate keywords with commas."
+msgstr "Adskil emneord med komma."
+
+#: includes/class-obm-product-editor.php:126
+msgid "Trade group (varegruppe)"
+msgstr "Varegruppe"
+
+#: includes/class-obm-product-editor.php:128
+msgid "Sales"
+msgstr "Salg"
+
+#: includes/class-obm-product-editor.php:130 includes/views/export.php:42
+msgid "Status"
+msgstr "Status"
+
+#: includes/class-obm-product-editor.php:131
+msgid "Automatic, from the publication date"
+msgstr "Automatisk ud fra udgivelsesdatoen"
+
+#: includes/class-obm-product-editor.php:134
+#: includes/class-obm-settings.php:150
+msgid "Discount code"
+msgstr "Rabatkode"
+
+#: includes/class-obm-product-editor.php:151
+msgid "Book data"
+msgstr "Bogdata"
+
+#: includes/class-obm-product-editor.php:219
+msgid "Authors and editors"
+msgstr "Forfattere og redaktører"
+
+#: includes/class-obm-product-editor.php:225
+msgid "Add person"
+msgstr "Tilføj person"
+
+#: includes/class-obm-product-editor.php:235
+msgid "First name"
+msgstr "Fornavn"
+
+#: includes/class-obm-product-editor.php:236
+msgid "Last name or organisation"
+msgstr "Efternavn eller organisation"
+
+#: includes/class-obm-product-editor.php:239
+msgid "Role"
+msgstr "Rolle"
+
+#: includes/class-obm-product-editor.php:246
+msgid "Remove"
+msgstr "Fjern"
+
+#: includes/class-obm-product-editor.php:267
+msgid "Same as the book"
+msgstr "Som bogen"
+
+#: includes/class-obm-product-editor.php:434
+msgid "Bogportalen"
+msgstr "Bogportalen"
+
+#: includes/class-obm-product-editor.php:440
+msgid "Go to ONIX export"
+msgstr "Gå til ONIX-eksport"
+
+#: includes/class-obm-product-types.php:58
+msgid "Book"
+msgstr "Bog"
+
+#: includes/class-obm-product-types.php:59
+msgid "Book (several formats)"
+msgstr "Bog (flere formater)"
+
+#: includes/class-obm-settings.php:77
+msgid "Books and ONIX"
+msgstr "Bøger og ONIX"
+
+#: includes/class-obm-settings.php:97
 msgid "Publisher"
-msgstr "Udgiver"
+msgstr "Forlag"
 
-#: includes/class-obm-product.php:114
-msgid "Thema Category"
+#: includes/class-obm-settings.php:102
+msgid "Publisher name"
+msgstr "Forlagets navn"
+
+#: includes/class-obm-settings.php:108
+msgid "Imprint"
+msgstr "Imprint"
+
+#: includes/class-obm-settings.php:109
+msgid "The name shown on the books. Leave empty to use the publisher name."
 msgstr ""
+"Det navn, der står på bøgerne. Lad feltet være tomt for at bruge forlagets "
+"navn."
 
-#: includes/class-obm-product.php:346
-msgid "Thema Code"
-msgstr "Thema-kode"
+#: includes/class-obm-settings.php:115
+msgid "Contact person"
+msgstr "Kontaktperson"
 
-#: includes/views/admin-export-view.php:14
-msgid "Title & Format"
-msgstr "Titel & Format"
+#: includes/class-obm-settings.php:120
+msgid "Contact email"
+msgstr "Kontaktmail"
 
-#: includes/views/admin-export-view.php:41
-msgid "Valid"
-msgstr "Valideret"
+#: includes/class-obm-settings.php:129
+msgid "Bogportalen (DBK)"
+msgstr "Bogportalen (DBK)"
 
-#: includes/views/admin-export-view.php:16
-msgid "Validation"
-msgstr "Validering"
+#: includes/class-obm-settings.php:134
+msgid "DBK customer number"
+msgstr "Kundenummer hos DBK"
 
-#: includes/class-obm-export.php:16
-msgid "You do not have permission to export data."
+#: includes/class-obm-settings.php:139
+msgid "Orders are shipped by"
+msgstr "Ordrer ekspederes af"
+
+#: includes/class-obm-settings.php:144
+msgid "DBK"
+msgstr "DBK"
+
+#: includes/class-obm-settings.php:145
+msgid "Dafolo"
+msgstr "Dafolo"
+
+#: includes/class-obm-settings.php:146
+msgid "The publisher"
+msgstr "Forlaget selv"
+
+#: includes/class-obm-settings.php:151
+msgid "The letter agreed with DBK. It can be changed on each book."
+msgstr "Bogstavet, I har aftalt med DBK. Det kan ændres på den enkelte bog."
+
+#: includes/class-obm-settings.php:158
+msgid "Returns from bookshops"
+msgstr "Returnering fra boghandlere"
+
+#: includes/class-obm-settings.php:163
+msgid "Can be returned"
+msgstr "Kan returneres"
+
+#: includes/class-obm-settings.php:164
+msgid "Cannot be returned"
+msgstr "Kan ikke returneres"
+
+#: includes/class-obm-settings.php:165
+msgid "Return of covers"
+msgstr "Retur af bagsider"
+
+#: includes/class-obm-settings.php:169
+msgid "Prices when WooCommerce taxes are off"
+msgstr "Priser, når moms er slået fra i WooCommerce"
+
+#: includes/class-obm-settings.php:170
+msgid ""
+"Bogportalen needs prices without VAT. When WooCommerce calculates taxes, its"
+" tax rates are used instead."
 msgstr ""
+"Bogportalen skal have priser uden moms. Når WooCommerce beregner moms, "
+"bruges satserne derfra i stedet."
+
+#: includes/class-obm-settings.php:177
+msgid "My prices include 25% VAT"
+msgstr "Mine priser er inklusive 25 % moms"
+
+#: includes/class-obm-settings.php:178
+msgid "My prices are without VAT"
+msgstr "Mine priser er uden moms"
+
+#: includes/class-obm-setup.php:140 includes/class-obm-setup.php:154
+msgid "ONIX format"
+msgstr "ONIX-format"
+
+#: includes/class-obm-setup.php:171
+msgid "Used when books are exported to Bogportalen."
+msgstr "Bruges, når bøger eksporteres til Bogportalen."
+
+#: includes/class-obm-validator.php:27
+msgid "Contact person is missing."
+msgstr "Kontaktperson mangler."
+
+#: includes/class-obm-validator.php:30
+msgid "Contact email is missing or invalid."
+msgstr "Kontaktmail mangler eller er ugyldig."
+
+#: includes/class-obm-validator.php:33
+msgid "DBK customer number is missing."
+msgstr "Kundenummer hos DBK mangler."
+
+#: includes/class-obm-validator.php:36
+msgid ""
+"Bogportalen only accepts prices in DKK, but the shop uses another currency."
+msgstr ""
+"Bogportalen tager kun imod priser i danske kroner, men butikken bruger en "
+"anden valuta."
+
+#: includes/class-obm-validator.php:39
+msgid "Choose whether your prices include VAT."
+msgstr "Vælg, om jeres priser er med eller uden moms."
+
+#: includes/class-obm-validator.php:55
+msgid "E-books are not sent to Bogportalen."
+msgstr "E-bøger sendes ikke til Bogportalen."
+
+#: includes/class-obm-validator.php:60
+msgid "ISBN is missing."
+msgstr "ISBN mangler."
+
+#: includes/class-obm-validator.php:62
+msgid "ISBN is invalid. Check the digits."
+msgstr "ISBN er ugyldigt. Kontrollér cifrene."
+
+#: includes/class-obm-validator.php:65
+msgid "Title is missing."
+msgstr "Titel mangler."
+
+#: includes/class-obm-validator.php:68
+msgid "Format is missing or not linked to an ONIX format."
+msgstr "Format mangler eller er ikke knyttet til et ONIX-format."
+
+#: includes/class-obm-validator.php:71
+msgid "Number of pages is missing."
+msgstr "Sideantal mangler."
+
+#: includes/class-obm-validator.php:74
+msgid "Publication date is missing."
+msgstr "Udgivelsesdato mangler."
+
+#: includes/class-obm-validator.php:77
+msgid "Description is missing."
+msgstr "Beskrivelse mangler."
+
+#: includes/class-obm-validator.php:80
+msgid "The price without VAT cannot be calculated. Check the tax settings."
+msgstr "Prisen uden moms kan ikke beregnes. Kontrollér momsindstillingerne."
+
+#: includes/class-obm-validator.php:82
+msgid "Regular price is missing."
+msgstr "Normalpris mangler."
+
+#: includes/class-obm-validator.php:85
+msgid "Discount code is missing."
+msgstr "Rabatkode mangler."
+
+#: includes/class-obm-validator.php:88
+msgid "ISSN is invalid. Check the digits."
+msgstr "ISSN er ugyldigt. Kontrollér cifrene."
+
+#: includes/class-obm-validator.php:91
+msgid "Series title is missing."
+msgstr "Serietitel mangler."
+
+#: includes/class-obm-validator.php:95
+msgid "Weight and dimensions are missing or look wrong."
+msgstr "Vægt og mål mangler eller ser forkerte ud."
+
+#: includes/class-obm-validator.php:111
+msgid "No author. Bogportalen recommends at least one."
+msgstr "Ingen forfatter. Bogportalen anbefaler mindst én."
+
+#: includes/class-obm-validator.php:114
+msgid "No cover image."
+msgstr "Intet forsidebillede."
+
+#: includes/class-obm-validator.php:117
+msgid "The dimensions look wrong and are left out. Check the unit."
+msgstr "Målene ser forkerte ud og udelades. Kontrollér enheden."
+
+#: includes/class-obm-validator.php:132
+msgid "Main Thema code is missing."
+msgstr "Primær Thema-kode mangler."
+
+#: includes/class-obm-validator.php:134
+msgid "Main Thema code must be a subject with at least two characters."
+msgstr "Den primære Thema-kode skal være et emne på mindst to tegn."
+
+#. translators: %s: Thema code
+#: includes/class-obm-validator.php:139
+#, php-format
+msgid "Thema code %s does not exist."
+msgstr "Thema-koden %s findes ikke."
+
+#: includes/views/export.php:14
+msgid "ONIX export to Bogportalen"
+msgstr "ONIX-eksport til Bogportalen"
+
+#: includes/views/export.php:18
+msgid "Finish the settings before you export:"
+msgstr "Udfyld indstillingerne, før du eksporterer:"
+
+#: includes/views/export.php:24
+msgid "Open settings"
+msgstr "Åbn indstillinger"
+
+#: includes/views/export.php:29
+msgid ""
+"There are no books yet. Select products in the product list and choose "
+"\"Convert to book\", or add a product of the type Book."
+msgstr ""
+"Der er ingen bøger endnu. Markér varer på varelisten, og vælg \"Konvertér "
+"til bog\", eller opret en vare af typen Bog."
+
+#: includes/views/export.php:37
+msgid "Select all"
+msgstr "Vælg alle"
+
+#: includes/views/export.php:41
+msgid "Price without VAT"
+msgstr "Pris uden moms"
+
+#: includes/views/export.php:60
+msgid "Download ONIX file"
+msgstr "Hent ONIX-fil"
