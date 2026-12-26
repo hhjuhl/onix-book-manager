@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T12:50:00+00:00\n"
-"Project-Id-Version: ONIX Book Manager for WooCommerce 0.2.0\n"
+"POT-Creation-Date: 2026-12-26T13:08:36+00:00\n"
+"Project-Id-Version: ONIX Book Manager for WooCommerce 0.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/onix-book-manager\n"
 "X-Domain: onix-book-manager\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -37,6 +37,28 @@ msgstr ""
 #. Author URI of the plugin
 #: onix-book-manager.php:8
 msgid "https://kopula.dk"
+msgstr ""
+
+#: includes/class-obm-bogportalen-api.php:48
+msgid "Enter the API username and password from DBK in the settings."
+msgstr ""
+
+#: includes/class-obm-bogportalen-api.php:60
+msgid "Sign-in to Bogportalen failed."
+msgstr ""
+
+#: includes/class-obm-bogportalen-api.php:68
+msgid "Bogportalen answered the sign-in without a token."
+msgstr ""
+
+#: includes/class-obm-bogportalen-api.php:99
+msgid "Bogportalen did not accept the file."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/class-obm-bogportalen-api.php:143
+#, php-format
+msgid "Error code %d."
 msgstr ""
 
 #: includes/class-obm-codes.php:26
@@ -207,54 +229,86 @@ msgid_plural "%d were skipped. Only simple and variable products can be converte
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-obm-export.php:52
-#: includes/class-obm-export.php:171
+#: includes/class-obm-export.php:81
+#: includes/class-obm-export.php:318
 msgid "ONIX export"
 msgstr ""
 
-#: includes/class-obm-export.php:110
+#: includes/class-obm-export.php:139
 msgid "Ready"
 msgstr ""
 
-#: includes/class-obm-export.php:148
+#: includes/class-obm-export.php:175
 msgid "Choose at least one book."
 msgstr ""
 
-#: includes/class-obm-export.php:163
+#. translators: %d: number of books
+#: includes/class-obm-export.php:208
+#, php-format
+msgid "Bogportalen accepts at most %d books at a time."
+msgstr ""
+
+#. translators: %d: number of books
+#: includes/class-obm-export.php:221
+#, php-format
+msgid "Bogportalen received %d book."
+msgid_plural "Bogportalen received %d books."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: reply from DBK
+#: includes/class-obm-export.php:225
+#, php-format
+msgid "Reply from DBK: %s"
+msgstr ""
+
+#: includes/class-obm-export.php:244
+msgid "Changed since"
+msgstr ""
+
+#: includes/class-obm-export.php:258
+msgid "You do not have permission to change the settings."
+msgstr ""
+
+#: includes/class-obm-export.php:261
+msgid "The connection to Bogportalen works."
+msgstr ""
+
+#: includes/class-obm-export.php:307
 msgid "You do not have permission to export books."
 msgstr ""
 
-#: includes/class-obm-frontend.php:63
+#: includes/class-obm-frontend.php:64
 #: includes/class-obm-product-editor.php:74
 #: includes/views/export.php:39
 msgid "Format"
 msgstr ""
 
-#: includes/class-obm-frontend.php:68
+#: includes/class-obm-frontend.php:69
 #: includes/class-obm-product-editor.php:79
 msgid "Number of pages"
 msgstr ""
 
-#: includes/class-obm-frontend.php:69
+#: includes/class-obm-frontend.php:70
 #: includes/class-obm-product-editor.php:83
 msgid "Publication date"
 msgstr ""
 
-#: includes/class-obm-frontend.php:70
+#: includes/class-obm-frontend.php:71
 msgid "Series"
 msgstr ""
 
-#: includes/class-obm-frontend.php:71
+#: includes/class-obm-frontend.php:72
 #: includes/class-obm-product-editor.php:109
 msgid "ISSN"
 msgstr ""
 
-#: includes/class-obm-frontend.php:72
+#: includes/class-obm-frontend.php:73
 #: includes/views/export.php:40
 msgid "ISBN"
 msgstr ""
 
-#: includes/class-obm-frontend.php:73
+#: includes/class-obm-frontend.php:74
 #: includes/class-obm-product-editor.php:113
 msgid "Subjects"
 msgstr ""
@@ -264,7 +318,7 @@ msgid "ISBN-13"
 msgstr ""
 
 #: includes/class-obm-product-editor.php:62
-#: includes/class-obm-settings.php:176
+#: includes/class-obm-settings.php:221
 #: includes/class-obm-setup.php:167
 msgid "Choose…"
 msgstr ""
@@ -368,7 +422,7 @@ msgid "Automatic, from the publication date"
 msgstr ""
 
 #: includes/class-obm-product-editor.php:134
-#: includes/class-obm-settings.php:150
+#: includes/class-obm-settings.php:195
 msgid "Discount code"
 msgstr ""
 
@@ -420,92 +474,116 @@ msgstr ""
 msgid "Book (several formats)"
 msgstr ""
 
-#: includes/class-obm-settings.php:77
+#: includes/class-obm-settings.php:122
 msgid "Books and ONIX"
 msgstr ""
 
-#: includes/class-obm-settings.php:97
+#: includes/class-obm-settings.php:142
 msgid "Publisher"
 msgstr ""
 
-#: includes/class-obm-settings.php:102
+#: includes/class-obm-settings.php:147
 msgid "Publisher name"
 msgstr ""
 
-#: includes/class-obm-settings.php:108
+#: includes/class-obm-settings.php:153
 msgid "Imprint"
 msgstr ""
 
-#: includes/class-obm-settings.php:109
+#: includes/class-obm-settings.php:154
 msgid "The name shown on the books. Leave empty to use the publisher name."
 msgstr ""
 
-#: includes/class-obm-settings.php:115
+#: includes/class-obm-settings.php:160
 msgid "Contact person"
 msgstr ""
 
-#: includes/class-obm-settings.php:120
+#: includes/class-obm-settings.php:165
 msgid "Contact email"
 msgstr ""
 
-#: includes/class-obm-settings.php:129
+#: includes/class-obm-settings.php:174
 msgid "Bogportalen (DBK)"
 msgstr ""
 
-#: includes/class-obm-settings.php:134
+#: includes/class-obm-settings.php:179
 msgid "DBK customer number"
 msgstr ""
 
-#: includes/class-obm-settings.php:139
+#: includes/class-obm-settings.php:184
 msgid "Orders are shipped by"
 msgstr ""
 
-#: includes/class-obm-settings.php:144
+#: includes/class-obm-settings.php:189
 msgid "DBK"
 msgstr ""
 
-#: includes/class-obm-settings.php:145
+#: includes/class-obm-settings.php:190
 msgid "Dafolo"
 msgstr ""
 
-#: includes/class-obm-settings.php:146
+#: includes/class-obm-settings.php:191
 msgid "The publisher"
 msgstr ""
 
-#: includes/class-obm-settings.php:151
+#: includes/class-obm-settings.php:196
 msgid "The letter agreed with DBK. It can be changed on each book."
 msgstr ""
 
-#: includes/class-obm-settings.php:158
+#: includes/class-obm-settings.php:203
 msgid "Returns from bookshops"
 msgstr ""
 
-#: includes/class-obm-settings.php:163
+#: includes/class-obm-settings.php:208
 msgid "Can be returned"
 msgstr ""
 
-#: includes/class-obm-settings.php:164
+#: includes/class-obm-settings.php:209
 msgid "Cannot be returned"
 msgstr ""
 
-#: includes/class-obm-settings.php:165
+#: includes/class-obm-settings.php:210
 msgid "Return of covers"
 msgstr ""
 
-#: includes/class-obm-settings.php:169
+#: includes/class-obm-settings.php:214
 msgid "Prices when WooCommerce taxes are off"
 msgstr ""
 
-#: includes/class-obm-settings.php:170
+#: includes/class-obm-settings.php:215
 msgid "Bogportalen needs prices without VAT. When WooCommerce calculates taxes, its tax rates are used instead."
 msgstr ""
 
-#: includes/class-obm-settings.php:177
+#: includes/class-obm-settings.php:222
 msgid "My prices include 25% VAT"
 msgstr ""
 
-#: includes/class-obm-settings.php:178
+#: includes/class-obm-settings.php:223
 msgid "My prices are without VAT"
+msgstr ""
+
+#: includes/class-obm-settings.php:231
+msgid "Access to Bogportalen"
+msgstr ""
+
+#: includes/class-obm-settings.php:237
+msgid "API username"
+msgstr ""
+
+#: includes/class-obm-settings.php:244
+msgid "API password"
+msgstr ""
+
+#: includes/class-obm-settings.php:249
+msgid "Saved. Type to replace it."
+msgstr ""
+
+#: includes/class-obm-settings.php:266
+msgid "DBK hands out the username and password for the API. They may differ from your own login to Bogportalen."
+msgstr ""
+
+#: includes/class-obm-settings.php:268
+msgid "Test the connection"
 msgstr ""
 
 #: includes/class-obm-setup.php:140
@@ -643,6 +721,18 @@ msgstr ""
 msgid "Price without VAT"
 msgstr ""
 
-#: includes/views/export.php:60
+#: includes/views/export.php:43
+msgid "Last sent"
+msgstr ""
+
+#: includes/views/export.php:63
+msgid "Send to Bogportalen"
+msgstr ""
+
+#: includes/views/export.php:64
 msgid "Download ONIX file"
+msgstr ""
+
+#: includes/views/export.php:67
+msgid "Enter the API login from DBK to send books directly."
 msgstr ""

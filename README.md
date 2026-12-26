@@ -8,11 +8,22 @@ WooCommerce-plugin til mindre forlag. Det samler bogdata på varen og eksportere
 1. Aktivér pluginet, og udfyld **WooCommerce > Indstillinger > Produkter > Bøger og ONIX**.
 2. Markér jeres bøger på varelisten, og vælg massehandlingen **Konvertér til bog**.
 3. Udfyld resten under fanen **Bogdata**, især den primære Thema-kode.
-4. Gå til **Produkter > ONIX-eksport**, vælg bøger, og hent filen.
+4. Indtast API-login fra DBK i indstillingerne, og test forbindelsen.
+5. Gå til **Produkter > ONIX-eksport**, vælg bøger, og tryk **Send til Bogportalen**.
 
 Årsskrifter og andre serier får serietitel, nummer og ISSN under **Serie eller årsskrift**. Hvert nummer har sit eget ISBN.
 
-Pluginet uploader ikke selv til Bogportalen og eksporterer ikke e-bøger til Publizon. Se [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
+DBK modtager kun ONIX via API. **Hent ONIX-fil** er til at se eller kontrollere indholdet.
+
+Adgangskoden kan holdes ude af databasen med en linje i `wp-config.php`:
+
+```php
+define( 'OBM_BOGPORTALEN_PASSWORD', '...' );
+```
+
+`OBM_BOGPORTALEN_URL` kan på samme måde pege på et testmiljø hos DBK.
+
+E-bøger eksporteres ikke til Publizon. Se [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
 ## Udvikling
 

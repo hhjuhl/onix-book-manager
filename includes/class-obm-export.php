@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 class OBM_Export {
 
 	private const ACTION     = 'obm_export';
+	private const TEST       = 'obm_test_connection';
+	private const NOTICE     = 'obm_notice_';
 	private const CAPABILITY = 'edit_others_products';
 
 	/**
@@ -27,7 +29,34 @@ class OBM_Export {
 	public static function init(): void {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
-		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'download' ) );
+		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle' ) );
+		add_action( 'admin_post_' . self::TEST, array( __CLASS__, 'test_connection' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'render_notice' ) );
+		add_filter( 'woocommerce_duplicate_product_exclude_meta', array( __CLASS__, 'exclude_from_copies' ) );
+	}
+
+	/**
+	 * A copied book has not been sent.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @param string[] $keys Meta keys that are not copied.
+	 * @return string[]
+	 */
+	public static function exclude_from_copies( $keys ) {
+		$keys[] = '_obm_sent';
+		return $keys;
+	}
+
+	/**
+	 * URL that tests the connection.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @return string
+	 */
+	public static function test_url(): string {
+		return wp_nonce_url( admin_url( 'admin-post.php?action=' . self::TEST ), self::TEST );
 	}
 
 	/**
@@ -123,14 +152,12 @@ class OBM_Export {
 	}
 
 	/**
-	 * Build the file for the chosen editions.
-	 *
-	 * @since 0.2.0
+	 * Get the chosen editions when all of them can be exported.
 	 *
 	 * @param int[] $ids Product or variation IDs.
-	 * @return string|WP_Error XML, or the reason it cannot be built.
+	 * @return OBM_Book[]|WP_Error Editions, or the reason they cannot be exported.
 	 */
-	public static function build( array $ids ) {
+	private static function collect( array $ids ) {
 		if ( OBM_Validator::settings_errors() ) {
 			return new WP_Error( 'obm_settings', implode( ' ', OBM_Validator::settings_errors() ) );
 		}
@@ -147,23 +174,143 @@ class OBM_Export {
 		if ( ! $books ) {
 			return new WP_Error( 'obm_empty', __( 'Choose at least one book.', 'onix-book-manager' ) );
 		}
-		return ( new OBM_Onix_Bogportalen() )->build( $books );
+		return $books;
 	}
 
 	/**
-	 * Send the file to the browser.
+	 * Build the file for the chosen editions.
 	 *
 	 * @since 0.2.0
 	 *
+	 * @param int[] $ids Product or variation IDs.
+	 * @return string|WP_Error XML, or the reason it cannot be built.
+	 */
+	public static function build( array $ids ) {
+		$books = self::collect( $ids );
+		return is_wp_error( $books ) ? $books : ( new OBM_Onix_Bogportalen() )->build( $books );
+	}
+
+	/**
+	 * Send the chosen editions to Bogportalen and remember what was sent.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @param int[] $ids Product or variation IDs.
+	 * @return string|WP_Error Message to the user, or the reason nothing was sent.
+	 */
+	public static function send( array $ids ) {
+		$books = self::collect( $ids );
+		if ( is_wp_error( $books ) ) {
+			return $books;
+		}
+		if ( count( $books ) > OBM_Bogportalen_Api::MAX_PRODUCTS ) {
+			/* translators: %d: number of books */
+			return new WP_Error( 'obm_too_many', sprintf( __( 'Bogportalen accepts at most %d books at a time.', 'onix-book-manager' ), OBM_Bogportalen_Api::MAX_PRODUCTS ) );
+		}
+
+		$onix  = new OBM_Onix_Bogportalen();
+		$reply = OBM_Bogportalen_Api::send( $onix->build( $books ) );
+		if ( is_wp_error( $reply ) ) {
+			return $reply;
+		}
+		foreach ( $books as $book ) {
+			$book->mark_sent( $onix->hash( $book ) );
+		}
+		$message = sprintf(
+			/* translators: %d: number of books */
+			_n( 'Bogportalen received %d book.', 'Bogportalen received %d books.', count( $books ), 'onix-book-manager' ),
+			count( $books )
+		);
+		/* translators: %s: reply from DBK */
+		return '' === $reply ? $message : $message . ' ' . sprintf( __( 'Reply from DBK: %s', 'onix-book-manager' ), $reply );
+	}
+
+	/**
+	 * Render when the edition was sent and whether it has changed since.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @param OBM_Book $book Edition.
 	 * @return void
 	 */
-	public static function download(): void {
+	public static function render_sent( OBM_Book $book ): void {
+		$sent = $book->sent();
+		if ( ! $sent ) {
+			echo '–';
+			return;
+		}
+		echo esc_html( wp_date( wc_date_format() . ' ' . wc_time_format(), $sent['time'] ) );
+		if ( ( new OBM_Onix_Bogportalen() )->hash( $book ) !== $sent['hash'] ) {
+			echo '<div class="obm-warning">' . esc_html__( 'Changed since', 'onix-book-manager' ) . '</div>';
+		}
+	}
+
+	/**
+	 * Test the login and return to the settings.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @return void
+	 */
+	public static function test_connection(): void {
+		check_admin_referer( self::TEST );
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( esc_html__( 'You do not have permission to change the settings.', 'onix-book-manager' ), '', array( 'response' => 403 ) );
+		}
+		$token = OBM_Bogportalen_Api::login();
+		self::redirect( OBM_Settings::url(), is_wp_error( $token ) ? $token : __( 'The connection to Bogportalen works.', 'onix-book-manager' ) );
+	}
+
+	/**
+	 * Go to a screen and show a message there.
+	 *
+	 * @param string          $url    Screen.
+	 * @param string|WP_Error $result Success message or error.
+	 * @return void
+	 */
+	private static function redirect( string $url, $result ): void {
+		$notice = array(
+			'type'    => is_wp_error( $result ) ? 'error' : 'success',
+			'message' => is_wp_error( $result ) ? $result->get_error_message() : $result,
+		);
+		set_transient( self::NOTICE . get_current_user_id(), $notice, 5 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( $url );
+		exit;
+	}
+
+	/**
+	 * Show the message from the last action once.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @return void
+	 */
+	public static function render_notice(): void {
+		$notice = get_transient( self::NOTICE . get_current_user_id() );
+		if ( ! is_array( $notice ) ) {
+			return;
+		}
+		delete_transient( self::NOTICE . get_current_user_id() );
+		echo '<div class="notice notice-' . esc_attr( $notice['type'] ) . ' is-dismissible"><p>' . esc_html( $notice['message'] ) . '</p></div>';
+	}
+
+	/**
+	 * Send the chosen books to Bogportalen or to the browser as a file.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @return void
+	 */
+	public static function handle(): void {
 		check_admin_referer( self::ACTION );
 		if ( ! current_user_can( self::CAPABILITY ) ) {
 			wp_die( esc_html__( 'You do not have permission to export books.', 'onix-book-manager' ), '', array( 'response' => 403 ) );
 		}
 
 		$ids = isset( $_POST['ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['ids'] ) ) : array();
+		if ( isset( $_POST['destination'] ) && 'bogportalen' === $_POST['destination'] ) {
+			self::redirect( self::page_url(), self::send( $ids ) );
+		}
 		$xml = self::build( $ids );
 		if ( is_wp_error( $xml ) ) {
 			wp_die(

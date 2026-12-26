@@ -24,6 +24,7 @@ class OBM_Settings {
 		'discount_code' => '',
 		'returns'       => '03',
 		'untaxed_price' => '',
+		'api_user'      => '',
 	);
 
 	/**
@@ -36,6 +37,50 @@ class OBM_Settings {
 	public static function init(): void {
 		add_filter( 'woocommerce_get_sections_products', array( __CLASS__, 'add_section' ) );
 		add_filter( 'woocommerce_get_settings_products', array( __CLASS__, 'add_settings' ), 10, 2 );
+		add_filter( 'woocommerce_admin_settings_sanitize_option_obm_api_user', array( __CLASS__, 'sanitize_api_user' ) );
+		add_filter( 'woocommerce_admin_settings_sanitize_option_obm_api_password', array( __CLASS__, 'sanitize_api_password' ), 10, 3 );
+	}
+
+	/**
+	 * Password for DBK's API. A constant in wp-config.php keeps it out of the database.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @return string
+	 */
+	public static function api_password(): string {
+		return defined( 'OBM_BOGPORTALEN_PASSWORD' ) ? (string) OBM_BOGPORTALEN_PASSWORD : (string) get_option( 'obm_api_password', '' );
+	}
+
+	/**
+	 * Forget the password when the username is removed.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @param string|null $value Cleaned username.
+	 * @return string
+	 */
+	public static function sanitize_api_user( $value ): string {
+		$value = (string) $value;
+		if ( '' === $value ) {
+			delete_option( 'obm_api_password' );
+		}
+		return $value;
+	}
+
+	/**
+	 * Keep the saved password when the field is empty, and keep characters that WooCommerce would strip.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @param string|null $value  Cleaned value.
+	 * @param array       $option Field.
+	 * @param string|null $raw    Value as typed.
+	 * @return string
+	 */
+	public static function sanitize_api_password( $value, $option, $raw ): string {
+		$raw = is_string( $raw ) ? $raw : '';
+		return '' === $raw ? (string) get_option( 'obm_api_password', '' ) : $raw;
 	}
 
 	/**
@@ -182,6 +227,46 @@ class OBM_Settings {
 				'type' => 'sectionend',
 				'id'   => 'obm_dbk_section',
 			),
+			array(
+				'title' => __( 'Access to Bogportalen', 'onix-book-manager' ),
+				'desc'  => self::access_description(),
+				'type'  => 'title',
+				'id'    => 'obm_api_section',
+			),
+			array(
+				'title'             => __( 'API username', 'onix-book-manager' ),
+				'id'                => 'obm_api_user',
+				'type'              => 'text',
+				'autoload'          => false,
+				'custom_attributes' => array( 'autocomplete' => 'off' ),
+			),
+			array(
+				'title'             => __( 'API password', 'onix-book-manager' ),
+				'id'                => 'obm_api_password',
+				'type'              => 'password',
+				// The saved password is never printed on the page.
+				'value'             => '',
+				'placeholder'       => '' === self::api_password() ? '' : __( 'Saved. Type to replace it.', 'onix-book-manager' ),
+				'autoload'          => false,
+				'custom_attributes' => array( 'autocomplete' => 'new-password' ),
+			),
+			array(
+				'type' => 'sectionend',
+				'id'   => 'obm_api_section',
+			),
 		);
+	}
+
+	/**
+	 * Explain the login and offer a test once it is saved.
+	 *
+	 * @return string
+	 */
+	private static function access_description(): string {
+		$text = esc_html__( 'DBK hands out the username and password for the API. They may differ from your own login to Bogportalen.', 'onix-book-manager' );
+		if ( class_exists( 'OBM_Export' ) && OBM_Bogportalen_Api::is_configured() ) {
+			$text .= '</p><p><a class="button" href="' . esc_url( OBM_Export::test_url() ) . '">' . esc_html__( 'Test the connection', 'onix-book-manager' ) . '</a>';
+		}
+		return $text;
 	}
 }

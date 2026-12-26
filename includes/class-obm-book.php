@@ -236,6 +236,37 @@ class OBM_Book {
 	}
 
 	/**
+	 * When the edition was last sent to Bogportalen.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @return array{time:int,hash:string}|null
+	 */
+	public function sent(): ?array {
+		$sent = $this->product->get_meta( '_obm_sent' );
+		return is_array( $sent ) && isset( $sent['time'], $sent['hash'] ) ? $sent : null;
+	}
+
+	/**
+	 * Remember that the edition was sent.
+	 *
+	 * @since 0.3.0
+	 *
+	 * @param string $hash Fingerprint of the data that was sent.
+	 * @return void
+	 */
+	public function mark_sent( string $hash ): void {
+		$this->product->update_meta_data(
+			'_obm_sent',
+			array(
+				'time' => time(),
+				'hash' => $hash,
+			)
+		);
+		$this->product->save_meta_data();
+	}
+
+	/**
 	 * Physical measures as ONIX type => value, in millimetres and grams.
 	 *
 	 * Shops enter books both lying flat (length first) and standing (thickness first). The width is in the
