@@ -1,94 +1,108 @@
 <?php
 /**
  * Plugin Name: ONIX Book Manager for WooCommerce
- * Description: Add book product type, manage book metadata and export to ONIX 3.1 format.
- * Version: 0.1.1
+ * Plugin URI: https://github.com/hhjuhl/onix-book-manager
+ * Description: Manage books and yearbooks in WooCommerce and export them as ONIX 3.1 for Bogportalen (DBK).
+ * Version: 0.2.0
  * Author: Hans Henrik Juhl
  * Author URI: https://kopula.dk
  * Text Domain: onix-book-manager
  * Domain Path: /languages
  * Requires at least: 6.8
- * Tested up to: 6.9.1
+ * Tested up to: 6.9
  * Requires PHP: 8.0
  * Requires Plugins: woocommerce
- * WC requires at least: 10.5.0
- * WC tested up to: 10.5.0
+ * WC requires at least: 10.5
+ * WC tested up to: 10.5
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * @package Onix_Book_Manager
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
+defined( 'ABSPATH' ) || exit;
 
-/**
- * Define Plugin Constants
- */
-define( 'OBM_VERSION', '0.1.1' );
+define( 'OBM_VERSION', '0.2.0' );
+define( 'OBM_FILE', __FILE__ );
 define( 'OBM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OBM_URL', plugin_dir_url( __FILE__ ) );
 
-/**
- * 1. Load Translations
- * This looks for .mo files in the /languages/ folder.
- * Example: /languages/onix-book-manager-da_DK.mo
- */
-add_action( 'init', 'obm_load_textdomain' );
-function obm_load_textdomain() {
-	load_plugin_textdomain(
-		'onix-book-manager',
-		false,
-		dirname( plugin_basename( __FILE__ ) ) . '/languages'
-	);
-}
-
-/**
- * 2. Initialize Plugin Components
- * We wrap this in 'plugins_loaded' to ensure WooCommerce is ready first.
- */
 add_action( 'plugins_loaded', 'obm_init_plugin' );
-function obm_init_plugin() {
+add_action( 'before_woocommerce_init', 'obm_declare_compatibility' );
 
-	// Only run if WooCommerce is active.
+/**
+ * Load the plugin once WooCommerce is available.
+ *
+ * @since 0.1.0
+ *
+ * @return void
+ */
+function obm_init_plugin(): void {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return;
 	}
 
-	// Load all plugin components.
-	$includes = array(
-		'class-obm-product.php',        // Core 'book' product type registration.
-		'class-obm-product-admin.php',  // Admin-facing UI for the book product type.
-		'class-obm-product-frontend.php', // Frontend display for the book product type.
-		'class-obm-thema.php',          // Thema subject code handler.
-		'class-obm-admin.php',          // General plugin admin pages and settings.
-		'class-obm-export.php',         // ONIX XML export logic.
+	$files = array(
+		'class-wc-product-book',
+		'class-wc-product-book-variable',
+		'class-obm-codes',
+		'class-obm-identifier',
+		'class-obm-thema',
+		'class-obm-product-types',
+		'class-obm-settings',
+		'class-obm-book',
+		'class-obm-validator',
+		'class-obm-onix-bogportalen',
+		'class-obm-frontend',
 	);
 
-	foreach ( $includes as $file ) {
-		$path = OBM_PATH . 'includes/' . $file;
-		if ( file_exists( $path ) ) {
-			require_once $path;
-		}
+	// The setup, editor and export screens are never needed by shoppers.
+	if ( is_admin() ) {
+		$files[] = 'class-obm-setup';
+		$files[] = 'class-obm-converter';
+		$files[] = 'class-obm-product-editor';
+		$files[] = 'class-obm-export';
+	}
+
+	foreach ( $files as $file ) {
+		require_once OBM_PATH . 'includes/' . $file . '.php';
+	}
+
+	add_action( 'init', 'obm_load_textdomain' );
+
+	OBM_Product_Types::init();
+	OBM_Settings::init();
+	OBM_Frontend::init();
+
+	if ( is_admin() ) {
+		OBM_Setup::init();
+		OBM_Converter::init();
+		OBM_Product_Editor::init();
+		OBM_Export::init();
 	}
 }
 
 /**
- * 3. Activation Hook (Optional)
- * Useful if you want to set default settings upon plugin activation.
+ * Load translations bundled with the plugin.
+ *
+ * @since 0.1.0
+ *
+ * @return void
  */
-register_activation_hook( __FILE__, 'obm_activate_plugin' );
-function obm_activate_plugin() {
-	// Logic for first-time setup goes here.
+function obm_load_textdomain(): void {
+	load_plugin_textdomain( 'onix-book-manager', false, dirname( plugin_basename( OBM_FILE ) ) . '/languages' );
 }
-add_action(
-	'before_woocommerce_init',
-	function () {
-		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
-			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
-				'custom_order_tables',
-				__FILE__,
-				true
-			);
-		}
+
+/**
+ * Declare compatibility with WooCommerce features.
+ *
+ * @since 0.2.0
+ *
+ * @return void
+ */
+function obm_declare_compatibility(): void {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', OBM_FILE, true );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', OBM_FILE, true );
 	}
-);
+}

@@ -1,0 +1,28 @@
+{
+	"name": "hhjuhl/onix-book-manager",
+	"description": "Manage books in WooCommerce and export them as ONIX for Bogportalen.",
+	"type": "wordpress-plugin",
+	"license": "GPL-3.0-only",
+	"require": {
+		"php": ">=8.0"
+	},
+	"require-dev": {
+		"phpunit/phpunit": "^9.6",
+		"yoast/phpunit-polyfills": "^2.0",
+		"wp-phpunit/wp-phpunit": "~6.9.0",
+		"wp-coding-standards/wpcs": "^3.3",
+		"phpcompatibility/phpcompatibility-wp": "^2.1"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "8.0.30"
+		}
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"test": "phpunit"
+	}
+}

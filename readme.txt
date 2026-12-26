@@ -1,78 +1,56 @@
 === ONIX Book Manager for WooCommerce ===
 Contributors: hhjuhl
-Tags: woocommerce, books, onix, isbn
+Tags: woocommerce, books, onix, isbn, publishing
 Requires at least: 6.8
 Tested up to: 6.9
-Stable tag: 0.1.1
+Stable tag: 0.2.0
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Integrate book-specific data into WooCommerce using a dedicated 'Book' product type, with support for ONIX metadata and XML export.
+Manage books and yearbooks in WooCommerce and export them as ONIX 3.1 for Bogportalen (DBK).
 
 == Description ==
 
-ONIX Book Manager enhances WooCommerce for booksellers by introducing a new **Book (Multi-Format)** product type. This powerful feature allows you to manage books and their various formats (like Hardback, Paperback, E-book) as variations of a single product.
+For small publishers that sell their own books in WooCommerce and report them to the Danish book trade.
 
-The plugin adds a dedicated "Book Metadata" tab to the product editor, where you can easily input essential bibliographic information based on the ONIX standard, including:
+*   **Two product types.** "Book" has one format. "Book (several formats)" has an ISBN and a price for each format.
+*   **Book data.** Contributors with roles, series and ISSN, Thema codes, keywords, language, edition and status.
+*   **Reuses your products.** Select existing products and choose "Convert to book". ISBN, author, format, pages and publication date are copied when they can be recognised.
+*   **Checks before export.** The export screen shows what each book is missing.
+*   **ONIX for Bogportalen.** The file follows DBK's ONIX specification 1.5, with prices without VAT in DKK.
 
-*   ISBN-13
-*   Publisher
-*   Thema Code
-*   Publication Date
-*   Number of Pages
-
-It also provides a simple one-click tool to **export product data as an ONIX 3.0 XML file**, making it easy to share your book data with distributors and partners.
-
-**Key Features:**
-
-*   **New 'Book' Product Type:** Manages different book formats as product variations.
-*   **ONIX Metadata Fields:** Easily add and manage book-specific data.
-*   **Automatic Attribute Creation:** Sets up 'Format' and 'Author' attributes for you.
-*   **Frontend Display:** Shows book metadata cleanly on the product page.
-*   **ONIX XML Export:** Generate ONIX 3.0 XML for individual products or variations.
-*   **ISBN-SKU Sync:** Automatically uses the book's main ISBN as the parent product's SKU.
+The plugin does not upload to Bogportalen, and it does not export e-books to Publizon.
 
 == Installation ==
 
-1.  Upload the `onix-book-manager` folder to the `/wp-content/plugins/` directory.
-2.  Activate the plugin through the 'Plugins' menu in WordPress.
-3.  Go to **Products > Add New** and select **Book (Multi-Format)** from the 'Product data' dropdown to start adding your books.
+1.  Upload the `onix-book-manager` folder to `/wp-content/plugins/` and activate the plugin.
+2.  Fill in **WooCommerce > Settings > Products > Books and ONIX**.
+3.  Convert products in the product list, or add a product of the type **Book**.
+4.  Go to **Products > ONIX export**, select books and download the file.
 
 == Frequently Asked Questions ==
 
-= How do I set the Author and Format for a book? =
+= Where do I enter the ISBN? =
 
-The plugin automatically creates 'Author' (Forfatter) and 'Format' product attributes. You can set these for your book in the **Product Data > Attributes** tab. Use the 'Format' attribute to create variations like 'Hardback' and 'Paperback'.
+On the **Inventory** tab, in the field WooCommerce calls GTIN. The plugin calls it ISBN-13 on books. An empty SKU gets the same number.
 
-= Where do I find the ONIX export button? =
+= I use my own names for formats. =
 
-For the main book product, the "Export as ONIX" button is located in the "Publish" meta box on the product edit screen. For individual variations (e.g., the Paperback version), the export button can be found within that variation's settings in the "Variations" tab.
+Go to **Products > Attributes > Format > Configure terms**, open the format and choose its ONIX format.
 
-= What is a Thema code? =
+= What happens to my data when I delete the plugin? =
 
-Thema is an international subject category scheme for books. You can find the appropriate code for your book by visiting the official Thema browser. The plugin provides a link to this browser directly from the "Book Metadata" tab.
-
-== Screenshots ==
-
-1.  The "Book (Multi-Format)" option in the product type dropdown.
-2.  The "Book Metadata" tab for entering ONIX data.
-3.  Setting the 'Format' and 'Author' in the Attributes tab.
-4.  The frontend display of book metadata in the "Additional Information" tab.
-5.  The "Export as ONIX" button in the sidebar.
+The settings are removed. Book data stays on the products.
 
 == Changelog ==
 
-= 0.1.1 =
-*   Fix: Synchronize readme.txt header with main plugin file.
-*   Fix: Load all required class files correctly.
-*   Refactor: Split large OBM_Product class into OBM_Product_Type, OBM_Product_Admin, and OBM_Product_Frontend.
-*   Feature: Add comprehensive unit tests for new classes.
+= 0.2.0 =
+*   ONIX 3.1 export for Bogportalen, a product type for books with one format, conversion of existing products and checks before export.
 
-= 0.1.0 =
-*   Initial release.
+See CHANGELOG.md for the full history.
 
 == Upgrade Notice ==
 
-= 0.1.1 =
-This version includes major code refactoring for improved stability and maintainability. Please test after updating.
+= 0.2.0 =
+Book data entered with 0.1.x is not carried over.

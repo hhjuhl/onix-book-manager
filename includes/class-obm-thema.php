@@ -1,80 +1,70 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
+/**
+ * Danish Thema vocabulary.
+ *
+ * @package Onix_Book_Manager
+ */
 
-class OBM_Thema
-{
-    private static array $map = [];
-    private static bool $loaded = false;
+defined( 'ABSPATH' ) || exit;
 
-    /**
-     * Load and cache the Thema vocabulary.
-     */
-    private static function load(): void
-    {
-        if (self::$loaded) return;
+/**
+ * Looks up Danish descriptions of Thema subject codes.
+ *
+ * @since 0.1.0
+ */
+class OBM_Thema {
 
-        $file = OBM_PATH . 'assets/thema_da.json';
-        if (!file_exists($file)) {
-            self::$loaded = true;
-            return;
-        }
+	/**
+	 * Descriptions keyed by code, or null before loading.
+	 *
+	 * @var array<string,string>|null
+	 */
+	private static ?array $map = null;
 
-        $cache_key = 'obm_thema_map';
-        $mtime = filemtime($file);
-        $cached = get_transient($cache_key);
+	/**
+	 * Load the vocabulary, cached because the source file is several megabytes.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function map(): array {
+		if ( null !== self::$map ) {
+			return self::$map;
+		}
 
-        // Return cached data if file hasn't changed
-        if (is_array($cached) && isset($cached['mtime']) && $cached['mtime'] === $mtime) {
-            self::$map = $cached['data'];
-            self::$loaded = true;
-            return;
-        }
+		$cached = get_transient( 'obm_thema_map' );
+		if ( is_array( $cached ) && OBM_VERSION === ( $cached['version'] ?? '' ) ) {
+			self::$map = $cached['data'];
+			return self::$map;
+		}
 
-        $json_content = file_get_contents($file);
-        $data = json_decode($json_content, true);
+		self::$map = array();
+		$data      = wp_json_file_decode( OBM_PATH . 'assets/thema_da.json', array( 'associative' => true ) );
+		foreach ( $data['CodeList']['ThemaCodes']['Code'] ?? array() as $entry ) {
+			if ( isset( $entry['CodeValue'], $entry['CodeDescription'] ) ) {
+				self::$map[ strtoupper( trim( (string) $entry['CodeValue'] ) ) ] = (string) $entry['CodeDescription'];
+			}
+		}
 
-        if (json_last_error() === JSON_ERROR_NONE) {
-            $codes = $data['CodeList']['ThemaCodes']['Code'] ?? null;
+		set_transient(
+			'obm_thema_map',
+			array(
+				'version' => OBM_VERSION,
+				'data'    => self::$map,
+			),
+			MONTH_IN_SECONDS
+		);
+		return self::$map;
+	}
 
-            if ($codes) {
-                // Handle the "Single Entry" quirk (Object vs Array)
-                if (isset($codes['CodeValue'])) {
-                    $codes = [$codes];
-                }
-
-                if (is_array($codes)) {
-                    foreach ($codes as $entry) {
-                        if (isset($entry['CodeValue'], $entry['CodeDescription'])) {
-                            // Normalize keys to uppercase and trimmed strings
-                            $key = strtoupper(trim((string)$entry['CodeValue']));
-                            self::$map[$key] = (string)$entry['CodeDescription'];
-                        }
-                    }
-                }
-            }
-        }
-
-        // Cache the processed map
-        set_transient($cache_key, [
-            'mtime' => $mtime,
-            'data'  => self::$map
-        ], YEAR_IN_SECONDS);
-
-        self::$loaded = true;
-    }
-
-    /**
-     * Get the Danish description for a Thema code.
-     */
-    public static function subject(?string $code): ?string
-    {
-        if (empty($code)) return null;
-        
-        self::load();
-        
-        $search_code = strtoupper(trim($code));
-
-        // Return the label if found, otherwise fall back to the raw code
-        return self::$map[$search_code] ?? $code;
-    }
+	/**
+	 * Get the Danish description of a code.
+	 *
+	 * @since 0.1.0
+	 *
+	 * @param string $code Thema code.
+	 * @return string|null Null when the code does not exist.
+	 */
+	public static function subject( string $code ): ?string {
+		return self::map()[ strtoupper( trim( $code ) ) ] ?? null;
+	}
 }

@@ -1,7 +1,10 @@
-/vendor
-composer.json
-composer.lock
+/vendor/
+/tests/tmp/
+/build/
+.phpunit.result.cache
 *.pot~
 *.po~
 *.zip
 *Kopi*.*
+/.vscode/
+.prettierrc

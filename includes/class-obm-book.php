@@ -1,0 +1,326 @@
+<?php
+/**
+ * One sellable book edition.
+ *
+ * @package Onix_Book_Manager
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Reads bibliographic data from a single-format book or one format of a multi-format book.
+ *
+ * Fields missing on a format are inherited from the book.
+ *
+ * @since 0.2.0
+ */
+class OBM_Book {
+
+	/**
+	 * Danish VAT rate, used only when WooCommerce does not calculate taxes.
+	 */
+	private const VAT = 0.25;
+
+	/**
+	 * The book product that holds shared data.
+	 *
+	 * @var WC_Product
+	 */
+	private WC_Product $parent;
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param WC_Product      $product Single-format book or variation.
+	 * @param WC_Product|null $book    Book that a variation belongs to.
+	 */
+	public function __construct( private WC_Product $product, ?WC_Product $book = null ) {
+		$this->parent = $book ?? $product;
+	}
+
+	/**
+	 * Get every edition of a product. Returns an empty list for products that are not books.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param WC_Product|false|null $product Book or variation of a book.
+	 * @return OBM_Book[]
+	 */
+	public static function editions( $product ): array {
+		if ( $product instanceof WC_Product_Book ) {
+			return array( new self( $product ) );
+		}
+		if ( $product instanceof WC_Product_Variation ) {
+			$parent = wc_get_product( $product->get_parent_id() );
+			return $parent instanceof WC_Product_Book_Variable ? array( new self( $product, $parent ) ) : array();
+		}
+		$editions = array();
+		if ( $product instanceof WC_Product_Book_Variable ) {
+			foreach ( $product->get_children() as $id ) {
+				$variation = wc_get_product( $id );
+				if ( $variation ) {
+					$editions[] = new self( $variation, $product );
+				}
+			}
+		}
+		return $editions;
+	}
+
+	/**
+	 * Get a stored field, inherited from the book when the format has none.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param string $key Field key without the "_obm_" prefix.
+	 * @return string
+	 */
+	public function get( string $key ): string {
+		$value = trim( (string) $this->product->get_meta( '_obm_' . $key ) );
+		return '' !== $value ? $value : trim( (string) $this->parent->get_meta( '_obm_' . $key ) );
+	}
+
+	/**
+	 * Product ID of the edition.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return int
+	 */
+	public function id(): int {
+		return $this->product->get_id();
+	}
+
+	/**
+	 * Product ID to open in the editor.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return int
+	 */
+	public function edit_id(): int {
+		return $this->parent->get_id();
+	}
+
+	/**
+	 * Title.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return string
+	 */
+	public function title(): string {
+		// The shop name may carry words that do not belong to the title, such as "(single copy)".
+		$title = $this->parent->get_meta( '_obm_title' );
+		return $this->plain( $title ? $title : $this->parent->get_name( 'edit' ) );
+	}
+
+	/**
+	 * ISBN-13 or EAN-13 without hyphens.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return string
+	 */
+	public function identifier(): string {
+		return OBM_Identifier::normalize( (string) $this->product->get_global_unique_id( 'edit' ) );
+	}
+
+	/**
+	 * ONIX form key, see OBM_Codes::forms(). Formats take it from their "Format" term.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return string
+	 */
+	public function form(): string {
+		if ( $this->product === $this->parent ) {
+			return $this->get( 'form' );
+		}
+		$slug = $this->product->get_attributes()['pa_format'] ?? '';
+		$term = $slug ? get_term_by( 'slug', $slug, 'pa_format' ) : false;
+		return $term ? (string) get_term_meta( $term->term_id, 'obm_form', true ) : '';
+	}
+
+	/**
+	 * Name of the format.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return string
+	 */
+	public function format_name(): string {
+		if ( $this->product !== $this->parent ) {
+			return $this->plain( $this->product->get_attribute( 'pa_format' ) );
+		}
+		return OBM_Codes::forms()[ $this->form() ] ?? '';
+	}
+
+	/**
+	 * Contributors in order.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return array<int,array{role:string,first:string,last:string}>
+	 */
+	public function contributors(): array {
+		$contributors = $this->parent->get_meta( '_obm_contributors' );
+		return is_array( $contributors ) ? $contributors : array();
+	}
+
+	/**
+	 * Additional Thema codes.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return string[]
+	 */
+	public function extra_thema(): array {
+		return array_values( array_filter( (array) preg_split( '/[\s,;]+/', strtoupper( $this->get( 'thema_extra' ) ) ) ) );
+	}
+
+	/**
+	 * Publication date as YYYYMMDD, or an empty string.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return string
+	 */
+	public function publication_date(): string {
+		return str_replace( '-', '', $this->get( 'publication_date' ) );
+	}
+
+	/**
+	 * Life cycle key, see OBM_Codes::lifecycles(). Follows the publication date unless set.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return string
+	 */
+	public function lifecycle(): string {
+		$lifecycle = $this->get( 'lifecycle' );
+		if ( '' !== $lifecycle ) {
+			return $lifecycle;
+		}
+		return $this->publication_date() > current_time( 'Ymd' ) ? '02:10' : '04:20';
+	}
+
+	/**
+	 * Description as simple HTML that ONIX allows.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return string
+	 */
+	public function description(): string {
+		$text = $this->parent->get_description( 'edit' );
+		if ( '' === trim( $text ) ) {
+			$text = $this->parent->get_short_description( 'edit' );
+		}
+		$text = strip_shortcodes( (string) preg_replace( '/<!--.*?-->/s', '', $text ) );
+		$tags = array_fill_keys( array( 'p', 'br', 'em', 'strong', 'i', 'b', 'ul', 'ol', 'li' ), array() );
+		return trim( wp_kses( wpautop( $text ), $tags ) );
+	}
+
+	/**
+	 * Attachment ID of the cover.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return int
+	 */
+	public function cover_id(): int {
+		$cover = (int) $this->product->get_image_id( 'edit' );
+		return $cover ? $cover : (int) $this->parent->get_image_id( 'edit' );
+	}
+
+	/**
+	 * Physical measures as ONIX type => value, in millimetres and grams.
+	 *
+	 * Shops enter books both lying flat (length first) and standing (thickness first). The width is in the
+	 * middle either way, so the smaller of the outer two is the thickness.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return array<string,int>
+	 */
+	public function measures(): array {
+		$outer = array(
+			(float) wc_get_dimension( (float) $this->product->get_length(), 'mm' ),
+			(float) wc_get_dimension( (float) $this->product->get_height(), 'mm' ),
+		);
+
+		$measures = array(
+			'01' => max( $outer ),
+			'02' => (float) wc_get_dimension( (float) $this->product->get_width(), 'mm' ),
+			'03' => min( $outer ),
+			'08' => (float) wc_get_weight( (float) $this->product->get_weight(), 'g' ),
+		);
+		return array_filter( array_map( static fn( float $value ): int => (int) round( $value ), $measures ) );
+	}
+
+	/**
+	 * Whether the measures could belong to a book. Catches centimetres typed as millimetres.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return bool
+	 */
+	public function has_plausible_measures(): bool {
+		$measures = $this->measures();
+		foreach ( array( '01', '02' ) as $side ) {
+			if ( isset( $measures[ $side ] ) && ( $measures[ $side ] < 50 || $measures[ $side ] > 1000 ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Whether the price without VAT can be worked out.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return bool
+	 */
+	public function has_known_vat(): bool {
+		if ( ! wc_tax_enabled() ) {
+			return '' !== OBM_Settings::get( 'untaxed_price' );
+		}
+		// Without a rate WooCommerce would silently report the price including VAT as the price without it.
+		return ! $this->product->is_taxable()
+			|| ! wc_prices_include_tax()
+			|| array() !== WC_Tax::get_base_tax_rates( $this->product->get_tax_class() );
+	}
+
+	/**
+	 * Recommended retail price without VAT, or an empty string. Sale prices are ignored.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return string
+	 */
+	public function price_excluding_vat(): string {
+		$price = $this->product->get_regular_price( 'edit' );
+		if ( '' === $price || (float) $price <= 0 || ! $this->has_known_vat() ) {
+			return '';
+		}
+		if ( wc_tax_enabled() ) {
+			$net = (float) wc_get_price_excluding_tax( $this->product, array( 'price' => $price ) );
+		} else {
+			$net = 'incl' === OBM_Settings::get( 'untaxed_price' ) ? (float) $price / ( 1 + self::VAT ) : (float) $price;
+		}
+		return number_format( $net, 2, '.', '' );
+	}
+
+	/**
+	 * Strip markup and decode entities.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	private function plain( string $text ): string {
+		return trim( html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	}
+}
