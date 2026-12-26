@@ -40,6 +40,9 @@ class OBM_Frontend {
 			return $rows;
 		}
 
+		// Shoppers do not see formats that are disabled.
+		$editions = array_filter( $editions, static fn( OBM_Book $edition ): bool => $edition->is_enabled() );
+
 		// Shared data comes from the book itself, because a format can have its own page count or date.
 		$book     = new OBM_Book( $product );
 		$single   = 1 === count( $editions );

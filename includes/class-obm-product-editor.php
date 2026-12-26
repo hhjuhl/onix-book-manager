@@ -15,6 +15,11 @@ defined( 'ABSPATH' ) || exit;
 class OBM_Product_Editor {
 
 	/**
+	 * Product types that are books.
+	 */
+	private const BOOK_TYPES = array( OBM_Product_Types::SINGLE, OBM_Product_Types::VARIABLE );
+
+	/**
 	 * Fields that a format can override.
 	 */
 	private const FORMAT_FIELDS = array( 'pages', 'publication_date', 'reprint', 'lifecycle' );
@@ -33,6 +38,7 @@ class OBM_Product_Editor {
 		add_action( 'woocommerce_variation_options_dimensions', array( __CLASS__, 'render_variation' ), 10, 3 );
 		add_action( 'woocommerce_admin_process_product_object', array( __CLASS__, 'save_product' ) );
 		add_action( 'woocommerce_admin_process_variation_object', array( __CLASS__, 'save_variation' ), 10, 2 );
+		add_action( 'woocommerce_product_type_changed', array( __CLASS__, 'remember_type_change' ), 10, 3 );
 		add_action( 'post_submitbox_misc_actions', array( __CLASS__, 'render_status' ) );
 	}
 
@@ -263,6 +269,9 @@ class OBM_Product_Editor {
 			return;
 		}
 		$product = wc_get_product( $variation->ID );
+		if ( ! $product ) {
+			return;
+		}
 		$fields  = array_merge( ...array_values( self::fields() ) );
 		$inherit = __( 'Same as the book', 'onix-book-manager' );
 		echo '<div class="obm-variation">';
@@ -276,6 +285,22 @@ class OBM_Product_Editor {
 			self::render_field( $field, 'obm_variation_' . $key . '_' . $loop, 'obm_variation[' . $loop . '][' . $key . ']', (string) $product->get_meta( '_obm_' . $key ) );
 		}
 		echo '</div>';
+	}
+
+	/**
+	 * "Save attributes" stores the new product type before the book itself is saved. Remember to reuse the data then.
+	 *
+	 * @since 0.3.2
+	 *
+	 * @param WC_Product $product Product.
+	 * @param string     $from    Previous type.
+	 * @param string     $to      New type.
+	 * @return void
+	 */
+	public static function remember_type_change( $product, $from, $to ): void {
+		if ( wp_doing_ajax() && in_array( $to, self::BOOK_TYPES, true ) && ! in_array( $from, self::BOOK_TYPES, true ) ) {
+			update_post_meta( $product->get_id(), '_obm_prefill', '1' );
+		}
 	}
 
 	/**
@@ -312,7 +337,8 @@ class OBM_Product_Editor {
 		$product->update_meta_data( '_obm_contributors', $contributors );
 
 		// Choosing a book type for an existing product reuses its data, like the bulk action does.
-		if ( ! in_array( WC_Product_Factory::get_product_type( $product->get_id() ), array( OBM_Product_Types::SINGLE, OBM_Product_Types::VARIABLE ), true ) ) {
+		if ( ! in_array( WC_Product_Factory::get_product_type( $product->get_id() ), self::BOOK_TYPES, true ) || $product->get_meta( '_obm_prefill' ) ) {
+			$product->delete_meta_data( '_obm_prefill' );
 			OBM_Converter::prefill( $product );
 			OBM_Converter::prefill_formats( $product );
 		}

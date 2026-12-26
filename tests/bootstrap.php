@@ -24,6 +24,9 @@ tests_add_filter(
 	'setup_theme',
 	static function () {
 		WC_Install::install();
+		// Reload the roles, so administrators get WooCommerce's capabilities in a new database too.
+		$GLOBALS['wp_roles'] = null;
+		wp_roles();
 		OBM_Setup::run();
 	}
 );

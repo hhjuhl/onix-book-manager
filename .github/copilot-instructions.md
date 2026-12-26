@@ -25,5 +25,5 @@ Read [PROJECT_BRIEF.md](../PROJECT_BRIEF.md) first. It explains the decisions be
 - Rely on WooCommerce first and WordPress second. Prefix classes with `OBM_`, no namespaces.
 - Check nonce and capability in every handler. Escape on output.
 - Text domain `onix-book-manager`. Update the Danish translation in `languages/`.
-- `composer lint` and `composer test` must pass.
+- `composer lint`, `composer analyse` and `composer test` must pass.
 - Semantic versioning: use `bin/set-version.sh` and describe changes in `CHANGELOG.md`.

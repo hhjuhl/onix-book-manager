@@ -95,6 +95,42 @@ class OBM_Editor_Test extends OBM_Test_Case {
 		$this->assertSame( '', $this->save( $book, array( 'X' ), array( 'pages' => '' ) )->get_meta( '_obm_pages' ) );
 	}
 
+	public function test_saving_attributes_first_still_reuses_data(): void {
+		$id = $this->anthology();
+		add_filter( 'wp_doing_ajax', '__return_true' );
+		( new WC_Product_Book_Variable( $id ) )->save();
+		remove_filter( 'wp_doing_ajax', '__return_true' );
+		$book = $this->save( new WC_Product_Book_Variable( $id ), array(), array( 'pages' => '' ) );
+		$this->assertSame( '67', $book->get_meta( '_obm_pages' ) );
+		$this->assertSame( '9788794573184', wc_get_product( $book->get_children()[0] )->get_global_unique_id() );
+		$this->assertSame( '', $this->save( $book, array( 'X' ), array( 'pages' => '' ) )->get_meta( '_obm_pages' ), 'Only once' );
+	}
+
+	public function test_copied_books_get_a_new_sku(): void {
+		require_once WC_ABSPATH . 'includes/admin/class-wc-admin-duplicate-product.php';
+		$duplicator = new WC_Admin_Duplicate_Product();
+		$copy       = $duplicator->product_duplicate( $this->save( $this->yearbook() ) );
+		$copy->set_global_unique_id( '9788794573153' );
+		$this->assertSame( '9788794573153', $this->save( $copy )->get_sku() );
+
+		$id = $this->anthology();
+		OBM_Converter::convert( $id );
+		$copy = $duplicator->product_duplicate( wc_get_product( $id ) );
+		$this->assertSame( '', wc_get_product( $copy->get_children()[0] )->get_sku( 'edit' ) );
+	}
+
+	public function test_disabled_formats_are_marked_and_hidden(): void {
+		$id = $this->anthology();
+		OBM_Converter::convert( $id );
+		$variation = wc_get_product( wc_get_product( $id )->get_children()[0] );
+		$variation->set_status( 'private' );
+		$variation->save();
+		$this->assertStringContainsString( 'Format is disabled', $this->screen() );
+		$isbns = OBM_Frontend::add_rows( array(), wc_get_product( $id ) )['obm_isbn']['value'];
+		$this->assertStringNotContainsString( '9788794573184', $isbns );
+		$this->assertStringContainsString( '9788794573177', $isbns );
+	}
+
 	public function test_discount_code_is_one_letter(): void {
 		$this->assertWPError( OBM_Export::build( array( $this->yearbook( array( 'discount_code' => 'ABC1' ) )->get_id() ) ) );
 	}

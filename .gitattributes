@@ -25,3 +25,6 @@ psalm.xml    text eol=lf
 /composer.lock export-ignore
 /phpcs.xml.dist export-ignore
 /phpunit.xml.dist export-ignore
+/phpstan.neon.dist export-ignore
+/PROJECT_BRIEF.md export-ignore
+/TODO.md export-ignore

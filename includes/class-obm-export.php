@@ -33,6 +33,7 @@ class OBM_Export {
 		add_action( 'admin_post_' . self::TEST, array( __CLASS__, 'test_connection' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'render_notice' ) );
 		add_filter( 'woocommerce_duplicate_product_exclude_meta', array( __CLASS__, 'exclude_from_copies' ) );
+		add_action( 'woocommerce_product_duplicate_before_save', array( __CLASS__, 'clear_copied_sku' ), 10, 2 );
 	}
 
 	/**
@@ -44,8 +45,23 @@ class OBM_Export {
 	 * @return string[]
 	 */
 	public static function exclude_from_copies( $keys ) {
-		$keys[] = '_obm_sent';
-		return $keys;
+		return array_merge( $keys, array( '_obm_sent', '_obm_sent_test' ) );
+	}
+
+	/**
+	 * Empty the SKU of a copied book when it came from the ISBN, so it can follow the new ISBN.
+	 *
+	 * @since 0.3.2
+	 *
+	 * @param WC_Product $copy     Copy about to be saved.
+	 * @param WC_Product $original Product that is copied.
+	 * @return void
+	 */
+	public static function clear_copied_sku( $copy, $original ): void {
+		$isbn = OBM_Identifier::normalize( (string) $original->get_global_unique_id( 'edit' ) );
+		if ( '' !== $isbn && OBM_Identifier::normalize( (string) $original->get_sku( 'edit' ) ) === $isbn && OBM_Book::editions( $original ) ) {
+			$copy->set_sku( '' );
+		}
 	}
 
 	/**
@@ -156,7 +172,7 @@ class OBM_Export {
 	 * @return OBM_Book[]
 	 */
 	private static function all_editions(): array {
-		$books = wc_get_products(
+		$books = (array) wc_get_products(
 			array(
 				'type'   => array( OBM_Product_Types::SINGLE, OBM_Product_Types::VARIABLE ),
 				'status' => array( 'publish', 'private', 'future', 'draft', 'pending' ),
@@ -176,7 +192,7 @@ class OBM_Export {
 	public static function render(): void {
 		$settings_errors = OBM_Validator::settings_errors();
 		$editions        = self::all_editions();
-		include OBM_PATH . 'includes/views/export.php';
+		include __DIR__ . '/views/export.php';
 	}
 
 	/**
@@ -299,7 +315,7 @@ class OBM_Export {
 			echo '–';
 			return;
 		}
-		echo esc_html( wp_date( wc_date_format() . ' ' . wc_time_format(), $sent['time'] ) );
+		echo esc_html( (string) wp_date( wc_date_format() . ' ' . wc_time_format(), $sent['time'] ) );
 		if ( ( new OBM_Onix_Bogportalen() )->hash( $book ) !== $sent['hash'] ) {
 			echo '<div class="obm-warning">' . esc_html__( 'Changed since', 'onix-book-manager' ) . '</div>';
 		}

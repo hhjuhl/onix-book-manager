@@ -3,6 +3,26 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Until 1.0.0, a minor version may change stored data or hooks.
 
+## [0.3.2] - 2026-12-26
+
+### Security
+
+- The saved password for DBK's API could be read through WooCommerce's REST API with any key that can read settings.
+
+### Fixed
+
+- Deliveries to a test site no longer count as sent to Bogportalen.
+- Each keyword is sent on its own, as DBK's specification asks.
+- The publisher's customer number is no longer written as the product ID of every book.
+- A copied book gets a new SKU from its new ISBN.
+- Disabled formats are marked on the export screen, and shoppers no longer see their ISBN.
+- Existing data is also reused when "Save attributes" is pressed right after choosing a book type.
+
+### Changed
+
+- PHPStan checks the code together with the tests.
+- The source of the Thema list is stated.
+
 ## [0.3.1] - 2026-12-26
 
 ### Fixed

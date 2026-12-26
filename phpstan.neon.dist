@@ -1,0 +1,15 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+	level: 7
+	phpVersion: 80000
+	paths:
+		- includes
+		- onix-book-manager.php
+		- uninstall.php
+	bootstrapFiles:
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+		- tests/phpstan-constants.php
+	ignoreErrors:
+		# WooCommerce and WordPress pass plain arrays to most hooks.
+		- identifier: missingType.iterableValue

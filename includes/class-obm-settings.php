@@ -37,8 +37,21 @@ class OBM_Settings {
 	public static function init(): void {
 		add_filter( 'woocommerce_get_sections_products', array( __CLASS__, 'add_section' ) );
 		add_filter( 'woocommerce_get_settings_products', array( __CLASS__, 'add_settings' ), 10, 2 );
+		add_filter( 'woocommerce_settings-products', array( __CLASS__, 'hide_password_from_rest' ), 99 );
 		add_filter( 'woocommerce_admin_settings_sanitize_option_obm_api_user', array( __CLASS__, 'sanitize_api_user' ) );
 		add_filter( 'woocommerce_admin_settings_sanitize_option_obm_api_password', array( __CLASS__, 'sanitize_api_password' ), 10, 3 );
+	}
+
+	/**
+	 * Keep the password out of WooCommerce's REST API, which returns the saved value of every setting.
+	 *
+	 * @since 0.3.2
+	 *
+	 * @param array $settings Settings offered through the REST API.
+	 * @return array
+	 */
+	public static function hide_password_from_rest( $settings ) {
+		return array_values( array_filter( $settings, static fn( $setting ): bool => 'obm_api_password' !== ( $setting['id'] ?? '' ) ) );
 	}
 
 	/**
