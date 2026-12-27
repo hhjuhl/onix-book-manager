@@ -82,6 +82,17 @@ class OBM_Book {
 	}
 
 	/**
+	 * Product or variation of the edition.
+	 *
+	 * @since 0.4.0
+	 *
+	 * @return WC_Product
+	 */
+	public function product(): WC_Product {
+		return $this->product;
+	}
+
+	/**
 	 * Product ID of the edition.
 	 *
 	 * @since 0.2.0

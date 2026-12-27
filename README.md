@@ -23,6 +23,9 @@ define( 'OBM_BOGPORTALEN_PASSWORD', '...' );
 
 `OBM_BOGPORTALEN_URL` kan på samme måde pege på et testmiljø hos DBK.
 
+Varesiderne får automatisk strukturerede bogdata (schema.org) til søgemaskiner. Det virker sammen med Rank Math,
+The SEO Framework eller WooCommerce alene og kræver ingen opsætning.
+
 E-bøger eksporteres ikke til Publizon. Se [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
 ## Udvikling

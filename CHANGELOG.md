@@ -3,6 +3,18 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Until 1.0.0, a minor version may change stored data or hooks.
 
+## [0.4.0] - 2026-12-27
+
+### Added
+
+- Structured data for search engines: books are marked as both product and book, with contributors, publisher, ISBN,
+  pages, format, publication date, language, subjects and series. Each of several formats has its own ISBN and price.
+  Works with WooCommerce alone, The SEO Framework and Rank Math.
+
+### Changed
+
+- Tested with WordPress 7.2, WooCommerce 11.4 and PHP 8.5.
+
 ## [0.3.2] - 2026-12-26
 
 ### Security
