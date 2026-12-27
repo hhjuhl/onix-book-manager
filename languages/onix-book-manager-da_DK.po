@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: ONIX Book Manager 0.3.2\n"
+"Project-Id-Version: ONIX Book Manager 0.4.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26T12:50:00+00:00\n"
 "PO-Revision-Date: 2026-12-26T16:09:43+00:00\n"

@@ -3,7 +3,7 @@ Contributors: hhjuhl
 Tags: woocommerce, books, onix, isbn, publishing
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 0.3.2
+Stable tag: 0.4.0
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -20,6 +20,7 @@ For small publishers that sell their own books in WooCommerce and report them to
 *   **Checks before export.** The export screen shows what each book is missing.
 *   **ONIX for Bogportalen.** The file follows DBK's ONIX specification 1.5, with prices without VAT in DKK.
 
+*   **Structured data.** Search engines get author, ISBN, format, series and more. Works with WooCommerce alone, The SEO Framework and Rank Math.
 *   **Direct delivery.** Books are sent through DBK's API, and the export screen shows what has changed since.
 
 The plugin does not export e-books to Publizon.
@@ -59,6 +60,10 @@ The settings are removed. Book data stays on the products.
 Books with several formats are sold without a choice of format, possibly at the lowest price. Set them to draft first if the plugin will be off for a while. The formats return when the plugin is activated.
 
 == Changelog ==
+
+= 0.4.0 =
+*   Structured data for books on product pages, with or without The SEO Framework or Rank Math.
+*   Tested with WordPress 7.2, WooCommerce 11.4 and PHP 8.5.
 
 = 0.3.2 =
 *   Security: the password for DBK's API can no longer be read through WooCommerce's REST API.
