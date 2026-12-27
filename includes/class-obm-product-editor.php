@@ -184,6 +184,14 @@ class OBM_Product_Editor {
 				$first = false;
 			}
 		}
+		/**
+		 * Fires after the fields in the "Book data" tab.
+		 *
+		 * @since 0.5.0
+		 *
+		 * @param WC_Product $product Product.
+		 */
+		do_action( 'obm_after_book_fields', $product_object );
 		echo '</div>';
 	}
 
@@ -222,13 +230,13 @@ class OBM_Product_Editor {
 	private static function render_contributors( WC_Product $product ): void {
 		$contributors = $product->get_meta( '_obm_contributors' );
 		$contributors = is_array( $contributors ) ? $contributors : array();
-		echo '<div class="options_group obm-contributors"><h4 class="obm-heading">' . esc_html__( 'Authors and editors', 'onix-book-manager' ) . '</h4><div class="obm-contributor-rows">';
+		echo '<div class="options_group obm-repeater"><h4 class="obm-heading">' . esc_html__( 'Authors and editors', 'onix-book-manager' ) . '</h4><div class="obm-rows">';
 		foreach ( $contributors ? $contributors : array( array() ) as $contributor ) {
 			self::render_contributor( $contributor );
 		}
-		echo '</div><template class="obm-contributor-template">';
+		echo '</div><template>';
 		self::render_contributor( array() );
-		echo '</template><p class="form-field"><button type="button" class="button obm-add-contributor">' . esc_html__( 'Add person', 'onix-book-manager' ) . '</button></p></div>';
+		echo '</template><p class="form-field"><button type="button" class="button obm-add-row">' . esc_html__( 'Add person', 'onix-book-manager' ) . '</button></p></div>';
 	}
 
 	/**
@@ -241,7 +249,7 @@ class OBM_Product_Editor {
 		$first = __( 'First name', 'onix-book-manager' );
 		$last  = __( 'Last name or organisation', 'onix-book-manager' );
 		?>
-		<div class="obm-contributor">
+		<div class="obm-row obm-contributor">
 			<select name="obm_contributors[role][]" aria-label="<?php esc_attr_e( 'Role', 'onix-book-manager' ); ?>">
 				<?php foreach ( OBM_Codes::roles() as $role => $label ) : ?>
 					<option value="<?php echo esc_attr( $role ); ?>" <?php selected( $contributor['role'] ?? 'A01', $role ); ?>><?php echo esc_html( $label ); ?></option>
@@ -249,7 +257,7 @@ class OBM_Product_Editor {
 			</select>
 			<input type="text" name="obm_contributors[first][]" value="<?php echo esc_attr( $contributor['first'] ?? '' ); ?>" placeholder="<?php echo esc_attr( $first ); ?>" aria-label="<?php echo esc_attr( $first ); ?>">
 			<input type="text" name="obm_contributors[last][]" value="<?php echo esc_attr( $contributor['last'] ?? '' ); ?>" placeholder="<?php echo esc_attr( $last ); ?>" aria-label="<?php echo esc_attr( $last ); ?>">
-			<button type="button" class="button-link button-link-delete obm-remove-contributor"><?php esc_html_e( 'Remove', 'onix-book-manager' ); ?></button>
+			<button type="button" class="button-link button-link-delete obm-remove-row"><?php esc_html_e( 'Remove', 'onix-book-manager' ); ?></button>
 		</div>
 		<?php
 	}

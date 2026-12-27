@@ -66,15 +66,16 @@ jQuery( function ( $ ) {
 		}
 	} );
 
-	$box.on( 'click', '.obm-add-contributor', function () {
-		const template = $box.find( '.obm-contributor-template' )[ 0 ];
-		const $row = $( template.content.firstElementChild.cloneNode( true ) );
-		$box.find( '.obm-contributor-rows' ).append( $row );
-		$row.find( 'input' ).first().trigger( 'focus' );
+	$box.on( 'click', '.obm-add-row', function () {
+		const $repeater = $( this ).closest( '.obm-repeater' );
+		const $row = $( $repeater.find( 'template' )[ 0 ].content.firstElementChild.cloneNode( true ) );
+		$repeater.find( '.obm-rows' ).append( $row );
+		$row.find( 'input[type="text"], textarea' ).first().trigger( 'focus' );
 	} );
 
-	$box.on( 'click', '.obm-remove-contributor', function () {
-		$( this ).closest( '.obm-contributor' ).remove();
-		$box.find( '.obm-add-contributor' ).trigger( 'focus' );
+	$box.on( 'click', '.obm-remove-row', function () {
+		const $repeater = $( this ).closest( '.obm-repeater' );
+		$( this ).closest( '.obm-row' ).remove();
+		$repeater.find( '.obm-add-row' ).trigger( 'focus' );
 	} );
 } );

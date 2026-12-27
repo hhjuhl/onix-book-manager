@@ -30,5 +30,7 @@ documentation does not say whether DBK reports errors in single books later.
 
 ## Not built
 
-- Publizon. It uses ONIX 3.0 over FTP with other price types. A few titles are easier to enter in Publizon's own form.
+- Publizon. Publishers can deliver ONIX 3.0 through PubHub's Ingestion API (https://docs.pubhub.dk/), and FTP is being phased
+  out. PubHub itself is to be replaced by a new platform, so ask Publizon which API to build for. A few titles are easier to
+  enter in Publizon's own form.
 - Audiobooks.

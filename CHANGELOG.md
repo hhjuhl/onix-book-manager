@@ -3,6 +3,15 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Until 1.0.0, a minor version may change stored data or hooks.
 
+## [0.5.0] - 2026-12-27
+
+### Added
+
+- Table of contents with authors, shown in a tab on the product page and in the structured data.
+- Press quotes with source and link, shown in a tab on the product page.
+- Press sheet for each book, to print, save as PDF or send as a link. Drafts can only be opened by editors.
+- Setting for the press contact shown on the press sheets.
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

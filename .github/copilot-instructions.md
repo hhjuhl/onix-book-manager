@@ -11,7 +11,8 @@ Read [PROJECT_BRIEF.md](../PROJECT_BRIEF.md) first. It explains the decisions be
 - `OBM_Onix_Bogportalen`: writes the XML. `OBM_Export`: screen, delivery and download.
 - `OBM_Bogportalen_Api`: DBK's API. Tests simulate it with `pre_http_request`; never call the real one from tests.
 - `OBM_Product_Editor`: fields and saving. `OBM_Converter`: conversion of existing products.
-- `OBM_Setup`: attributes and format terms. `OBM_Settings`: settings. `OBM_Frontend`: rows in the shop. `OBM_Schema`: structured data.
+- `OBM_Setup`: attributes and format terms. `OBM_Settings`: settings. `OBM_Frontend`: rows in the shop. `OBM_Schema`: structured data. `OBM_Content_Editor`: contents and press
+  quotes in the editor. `OBM_Press_Sheet`: the press sheet.
 - `OBM_Codes` and `OBM_Thema`: code lists. `OBM_Identifier`: ISBN and ISSN.
 
 ## Adding a field

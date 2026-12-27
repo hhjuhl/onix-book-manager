@@ -231,6 +231,40 @@ class OBM_Book {
 	}
 
 	/**
+	 * Articles or chapters. Each line holds a title and, after a vertical bar or a tab, the authors.
+	 *
+	 * @since 0.5.0
+	 *
+	 * @return array<int,array{title:string,authors:string}>
+	 */
+	public function contents(): array {
+		$contents = array();
+		foreach ( explode( "\n", (string) $this->parent->get_meta( '_obm_contents' ) ) as $line ) {
+			$parts = explode( '|', str_replace( "\t", '|', trim( $line ) ), 2 );
+			$title = trim( $parts[0] );
+			if ( '' !== $title ) {
+				$contents[] = array(
+					'title'   => $title,
+					'authors' => trim( $parts[1] ?? '', ' |' ),
+				);
+			}
+		}
+		return $contents;
+	}
+
+	/**
+	 * Quotes from reviews.
+	 *
+	 * @since 0.5.0
+	 *
+	 * @return array<int,array{text:string,source:string,url:string}>
+	 */
+	public function quotes(): array {
+		$quotes = $this->parent->get_meta( '_obm_quotes' );
+		return is_array( $quotes ) ? $quotes : array();
+	}
+
+	/**
 	 * Publication date as YYYYMMDD, or an empty string.
 	 *
 	 * @since 0.2.0

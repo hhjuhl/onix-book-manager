@@ -3,7 +3,7 @@
 	padding: 12px 12px 0;
 }
 
-.obm-contributor {
+.obm-row {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
@@ -11,12 +11,23 @@
 	padding: 6px 12px;
 }
 
-.woocommerce_options_panel .obm-contributor input[type="text"],
-.woocommerce_options_panel .obm-contributor select {
+.woocommerce_options_panel .obm-row input,
+.woocommerce_options_panel .obm-row select,
+.woocommerce_options_panel .obm-row textarea {
 	float: none;
 	flex: 1 1 110px;
 	width: auto;
 	margin: 0;
+}
+
+.woocommerce_options_panel #obm_contents {
+	width: 100%;
+	max-width: 600px;
+}
+
+.woocommerce_options_panel .obm-quote textarea {
+	flex-basis: 100%;
+	height: auto;
 }
 
 .obm-variation {
