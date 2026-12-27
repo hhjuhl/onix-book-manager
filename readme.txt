@@ -2,7 +2,7 @@
 Contributors: hhjuhl
 Tags: woocommerce, books, onix, isbn, publishing
 Requires at least: 6.8
-Tested up to: 6.9
+Tested up to: 7.2
 Stable tag: 0.3.2
 Requires PHP: 8.0
 License: GPLv3

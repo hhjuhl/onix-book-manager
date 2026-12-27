@@ -3,6 +3,12 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Until 1.0.0, a minor version may change stored data or hooks.
 
+## [Unreleased]
+
+### Changed
+
+- Tested with WordPress 7.2, WooCommerce 11.4 and PHP 8.5.
+
 ## [0.3.2] - 2026-12-26
 
 ### Security
