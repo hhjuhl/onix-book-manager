@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: ONIX Book Manager 0.6.0\n"
+"Project-Id-Version: ONIX Book Manager 0.6.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26T12:50:00+00:00\n"
-"PO-Revision-Date: 2026-12-28T03:25:54+00:00\n"
+"PO-Revision-Date: 2026-12-28T04:02:46+00:00\n"
 "Last-Translator: \n"
 "Language-Team: Dansk\n"
 "Language: da_DK\n"
@@ -217,8 +217,8 @@ msgstr "Skjult, inaktiv"
 msgid "Created by mistake"
 msgstr "Oprettet ved en fejl"
 
-#: includes/class-obm-content-editor.php:39 includes/class-obm-frontend.php:45
-#: includes/class-obm-frontend.php:48 includes/views/press-sheet.php:88
+#: includes/class-obm-content-editor.php:39 includes/class-obm-frontend.php:69
+#: includes/class-obm-frontend.php:72 includes/views/press-sheet.php:88
 msgid "Contents"
 msgstr "Indhold"
 
@@ -373,50 +373,50 @@ msgstr "Forbindelsen til Bogportalen virker."
 msgid "You do not have permission to export books."
 msgstr "Du har ikke rettighed til at eksportere bøger."
 
-#: includes/class-obm-frontend.php:55 includes/class-obm-frontend.php:58
+#: includes/class-obm-frontend.php:79 includes/class-obm-frontend.php:82
 #: includes/views/press-sheet.php:83
 msgid "In the press"
 msgstr "Presseomtale"
 
 #. translators: %s: quote from a review.
-#: includes/class-obm-frontend.php:94
+#: includes/class-obm-frontend.php:118
 #, php-format
 msgid "“%s”"
 msgstr "»%s«"
 
-#: includes/class-obm-frontend.php:143
+#: includes/class-obm-frontend.php:174
 #: includes/class-obm-product-editor.php:80 includes/views/export.php:43
 #: includes/views/export.php:63
 msgid "Format"
 msgstr "Format"
 
-#: includes/class-obm-frontend.php:148
+#: includes/class-obm-frontend.php:181
 #: includes/class-obm-product-editor.php:85
 msgid "Number of pages"
 msgstr "Sideantal"
 
-#: includes/class-obm-frontend.php:149
+#: includes/class-obm-frontend.php:182
 #: includes/class-obm-product-editor.php:89 includes/views/plan.php:43
 #: includes/views/plan.php:70
 msgid "Publication date"
 msgstr "Udgivelsesdato"
 
-#: includes/class-obm-frontend.php:150
+#: includes/class-obm-frontend.php:183
 msgid "Series"
 msgstr "Serie"
 
-#: includes/class-obm-frontend.php:151
+#: includes/class-obm-frontend.php:184
 #: includes/class-obm-product-editor.php:115
 msgid "ISSN"
 msgstr "ISSN"
 
-#: includes/class-obm-frontend.php:152 includes/views/export.php:44
+#: includes/class-obm-frontend.php:185 includes/views/export.php:44
 #: includes/views/export.php:64 includes/views/plan.php:17
 #: includes/views/plan.php:170
 msgid "ISBN"
 msgstr "ISBN"
 
-#: includes/class-obm-frontend.php:153
+#: includes/class-obm-frontend.php:186
 #: includes/class-obm-product-editor.php:119
 msgid "Subjects"
 msgstr "Emner"
@@ -653,11 +653,11 @@ msgstr "Rolle"
 msgid "Same as the book"
 msgstr "Som bogen"
 
-#: includes/class-obm-product-editor.php:493 includes/views/plan.php:19
+#: includes/class-obm-product-editor.php:513 includes/views/plan.php:19
 msgid "Bogportalen"
 msgstr "Bogportalen"
 
-#: includes/class-obm-product-editor.php:499
+#: includes/class-obm-product-editor.php:519
 msgid "Go to ONIX export"
 msgstr "Gå til ONIX-eksport"
 

@@ -439,40 +439,62 @@ class OBM_Product_Editor {
 	/**
 	 * Mirror authors in the "Forfatter" attribute, so shoppers can browse by author.
 	 *
+	 * Editors stay when the book already is on their page. They are not added, because themes show the attribute as the
+	 * author of the book.
+	 *
 	 * @param WC_Product $product  Book.
 	 * @param array      $previous Contributors before this save.
 	 * @return void
 	 */
 	private static function sync_authors( WC_Product $product, array $previous ): void {
+		if ( ! taxonomy_exists( 'pa_forfatter' ) ) {
+			return;
+		}
+		$attributes   = $product->get_attributes( 'edit' );
+		$contributors = $product->get_meta( '_obm_contributors' );
+		$own          = array();
+		foreach ( isset( $attributes['pa_forfatter'] ) ? $attributes['pa_forfatter']->get_options() : array() as $id ) {
+			$term = get_term( (int) $id, 'pa_forfatter' );
+			if ( $term instanceof WP_Term ) {
+				$own[ OBM_Book::without_editor_mark( $term->name ) ] = $term->term_id;
+			}
+		}
+		if ( ! in_array( 'A01', array_column( array_merge( $previous, $contributors ), 'role' ), true ) ) {
+			// Names typed directly on the attribute stay.
+			return;
+		}
 		$ids = array();
-		foreach ( $product->get_meta( '_obm_contributors' ) as $contributor ) {
-			if ( 'A01' !== $contributor['role'] || ! taxonomy_exists( 'pa_forfatter' ) ) {
+		foreach ( $contributors as $contributor ) {
+			$name = trim( $contributor['first'] . ' ' . $contributor['last'] );
+			if ( isset( $own[ $name ] ) && in_array( $contributor['role'], array( 'A01', 'B11' ), true ) ) {
+				$ids[] = $own[ $name ];
 				continue;
 			}
-			$name = trim( $contributor['first'] . ' ' . $contributor['last'] );
+			if ( 'A01' !== $contributor['role'] ) {
+				continue;
+			}
 			$term = term_exists( $name, 'pa_forfatter' );
 			$term = $term ? $term : wp_insert_term( $name, 'pa_forfatter' );
 			if ( ! is_wp_error( $term ) ) {
 				$ids[] = (int) $term['term_id'];
 			}
 		}
-		$attributes = $product->get_attributes( 'edit' );
 		if ( ! $ids ) {
-			// Names typed directly on the attribute stay; names that came from the book data go.
-			if ( in_array( 'A01', array_column( $previous, 'role' ), true ) ) {
-				unset( $attributes['pa_forfatter'] );
-				$product->set_attributes( $attributes );
-			}
+			// Names that came from the book data go.
+			unset( $attributes['pa_forfatter'] );
+			$product->set_attributes( $attributes );
 			return;
 		}
-		$attribute = $attributes['pa_forfatter'] ?? new WC_Product_Attribute();
+		// WooCommerce does not see changes to the object it already holds.
+		$attribute = $attributes['pa_forfatter'] ?? null;
+		$attribute = $attribute instanceof WC_Product_Attribute ? clone $attribute : new WC_Product_Attribute();
 		if ( ! $attribute->get_id() ) {
 			$attribute->set_id( wc_attribute_taxonomy_id_by_name( 'pa_forfatter' ) );
 			$attribute->set_name( 'pa_forfatter' );
 			$attribute->set_visible( true );
 			$attribute->set_position( count( $attributes ) );
 		}
-		$attribute->set_options( $ids );
+		$attribute->set_options( array_values( array_unique( $ids ) ) );
 		$attributes['pa_forfatter'] = $attribute;
 		$product->set_attributes( $attributes );
 	}

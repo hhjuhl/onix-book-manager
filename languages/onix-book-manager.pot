@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T03:25:54+00:00\n"
-"Project-Id-Version: ONIX Book Manager for WooCommerce 0.6.0\n"
+"POT-Creation-Date: 2026-12-28T04:02:46+00:00\n"
+"Project-Id-Version: ONIX Book Manager for WooCommerce 0.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/onix-book-manager\n"
 "X-Domain: onix-book-manager\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -215,8 +215,8 @@ msgid "Created by mistake"
 msgstr ""
 
 #: includes/class-obm-content-editor.php:39
-#: includes/class-obm-frontend.php:45
-#: includes/class-obm-frontend.php:48
+#: includes/class-obm-frontend.php:69
+#: includes/class-obm-frontend.php:72
 #: includes/views/press-sheet.php:88
 msgid "Contents"
 msgstr ""
@@ -365,47 +365,47 @@ msgstr ""
 msgid "You do not have permission to export books."
 msgstr ""
 
-#: includes/class-obm-frontend.php:55
-#: includes/class-obm-frontend.php:58
+#: includes/class-obm-frontend.php:79
+#: includes/class-obm-frontend.php:82
 #: includes/views/press-sheet.php:83
 msgid "In the press"
 msgstr ""
 
 #. translators: %s: quote from a review.
-#: includes/class-obm-frontend.php:94
+#: includes/class-obm-frontend.php:118
 #, php-format
 msgid "“%s”"
 msgstr ""
 
-#: includes/class-obm-frontend.php:143
+#: includes/class-obm-frontend.php:174
 #: includes/class-obm-product-editor.php:80
 #: includes/views/export.php:43
 #: includes/views/export.php:63
 msgid "Format"
 msgstr ""
 
-#: includes/class-obm-frontend.php:148
+#: includes/class-obm-frontend.php:181
 #: includes/class-obm-product-editor.php:85
 msgid "Number of pages"
 msgstr ""
 
-#: includes/class-obm-frontend.php:149
+#: includes/class-obm-frontend.php:182
 #: includes/class-obm-product-editor.php:89
 #: includes/views/plan.php:43
 #: includes/views/plan.php:70
 msgid "Publication date"
 msgstr ""
 
-#: includes/class-obm-frontend.php:150
+#: includes/class-obm-frontend.php:183
 msgid "Series"
 msgstr ""
 
-#: includes/class-obm-frontend.php:151
+#: includes/class-obm-frontend.php:184
 #: includes/class-obm-product-editor.php:115
 msgid "ISSN"
 msgstr ""
 
-#: includes/class-obm-frontend.php:152
+#: includes/class-obm-frontend.php:185
 #: includes/views/export.php:44
 #: includes/views/export.php:64
 #: includes/views/plan.php:17
@@ -413,7 +413,7 @@ msgstr ""
 msgid "ISBN"
 msgstr ""
 
-#: includes/class-obm-frontend.php:153
+#: includes/class-obm-frontend.php:186
 #: includes/class-obm-product-editor.php:119
 msgid "Subjects"
 msgstr ""
@@ -656,12 +656,12 @@ msgstr ""
 msgid "Same as the book"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:493
+#: includes/class-obm-product-editor.php:513
 #: includes/views/plan.php:19
 msgid "Bogportalen"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:499
+#: includes/class-obm-product-editor.php:519
 msgid "Go to ONIX export"
 msgstr ""
 

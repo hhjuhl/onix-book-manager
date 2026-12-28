@@ -151,6 +151,11 @@ class OBM_Converter {
 				$book->update_meta_data( '_obm_contributors', $contributors );
 			}
 		}
+		if ( ! $book->get_meta( '_obm_subtitle' ) ) {
+			// From the plugin "Product Subtitle for WooCommerce", which allows markup.
+			$subtitle = html_entity_decode( wp_strip_all_tags( (string) $book->get_meta( 'pswc_subtitle' ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			self::set( $book, 'subtitle', trim( $subtitle ) );
+		}
 		if ( ! $book->get_meta( '_obm_pages' ) && preg_match( '/\d+/', self::attribute( $book, array( 'sideantal', 'sider', 'antal-sider' ) ), $pages ) ) {
 			self::set( $book, 'pages', $pages[0] );
 		}
@@ -225,16 +230,17 @@ class OBM_Converter {
 	}
 
 	/**
-	 * Split a name at the last space.
+	 * Split a name at the last space. A name with "(red.)" is an editor.
 	 *
 	 * @param string $name Full name.
 	 * @return array{role:string,first:string,last:string}
 	 */
 	private static function contributor( string $name ): array {
-		$name  = trim( html_entity_decode( $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		$full  = trim( html_entity_decode( $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		$name  = OBM_Book::without_editor_mark( $full );
 		$space = strrpos( $name, ' ' );
 		return array(
-			'role'  => 'A01',
+			'role'  => $name === $full ? 'A01' : 'B11',
 			'first' => $space ? trim( substr( $name, 0, $space ) ) : '',
 			'last'  => $space ? substr( $name, $space + 1 ) : $name,
 		);
