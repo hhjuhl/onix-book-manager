@@ -200,6 +200,22 @@ class OBM_Schema {
 			);
 			$data['position'] = $book->get( 'series_number' );
 		}
+		foreach ( $book->contents() as $part ) {
+			$authors           = (array) preg_split( '/\s*[,;&]\s*|\s+(?:og|and)\s+/u', $part['authors'], -1, PREG_SPLIT_NO_EMPTY );
+			$data['hasPart'][] = self::filled(
+				array(
+					'@type'  => '' !== $book->get( 'series_issn' ) ? 'Article' : 'Chapter',
+					'name'   => $part['title'],
+					'author' => array_map(
+						static fn( $name ): array => array(
+							'@type' => 'Person',
+							'name'  => (string) $name,
+						),
+						$authors
+					),
+				)
+			);
+		}
 		return self::filled( $data );
 	}
 

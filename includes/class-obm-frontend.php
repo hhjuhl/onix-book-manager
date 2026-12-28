@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Shows bibliographic data under "Additional information".
+ * Shows bibliographic data under "Additional information", and the contents and press quotes in tabs.
  *
  * @since 0.2.0
  */
@@ -23,6 +23,82 @@ class OBM_Frontend {
 	 */
 	public static function init(): void {
 		add_filter( 'woocommerce_display_product_attributes', array( __CLASS__, 'add_rows' ), 10, 2 );
+		add_filter( 'woocommerce_product_tabs', array( __CLASS__, 'add_tabs' ) );
+	}
+
+	/**
+	 * Add tabs with the contents and the press quotes, when the book has any.
+	 *
+	 * @since 0.5.0
+	 *
+	 * @param array $tabs Tabs.
+	 * @return array
+	 */
+	public static function add_tabs( $tabs ) {
+		global $product;
+		if ( ! OBM_Product_Types::is_book( $product ) ) {
+			return $tabs;
+		}
+		$book = new OBM_Book( $product );
+		if ( $book->contents() ) {
+			$tabs['obm_contents'] = array(
+				'title'    => __( 'Contents', 'onix-book-manager' ),
+				'priority' => 12,
+				'callback' => static function () use ( $book ): void {
+					echo '<h2>' . esc_html__( 'Contents', 'onix-book-manager' ) . '</h2>';
+					self::render_contents( $book );
+				},
+			);
+		}
+		if ( $book->quotes() ) {
+			$tabs['obm_press'] = array(
+				'title'    => __( 'In the press', 'onix-book-manager' ),
+				'priority' => 14,
+				'callback' => static function () use ( $book ): void {
+					echo '<h2>' . esc_html__( 'In the press', 'onix-book-manager' ) . '</h2>';
+					self::render_quotes( $book );
+				},
+			);
+		}
+		return $tabs;
+	}
+
+	/**
+	 * Print the table of contents.
+	 *
+	 * @since 0.5.0
+	 *
+	 * @param OBM_Book $book Book.
+	 * @return void
+	 */
+	public static function render_contents( OBM_Book $book ): void {
+		echo '<ul class="obm-contents">';
+		foreach ( $book->contents() as $part ) {
+			echo '<li>' . esc_html( $part['title'] ) . ( '' !== $part['authors'] ? '<br><em>' . esc_html( $part['authors'] ) . '</em>' : '' ) . '</li>';
+		}
+		echo '</ul>';
+	}
+
+	/**
+	 * Print the press quotes.
+	 *
+	 * @since 0.5.0
+	 *
+	 * @param OBM_Book $book Book.
+	 * @return void
+	 */
+	public static function render_quotes( OBM_Book $book ): void {
+		foreach ( $book->quotes() as $quote ) {
+			$source = '' !== $quote['source'] ? $quote['source'] : (string) wp_parse_url( $quote['url'], PHP_URL_HOST );
+			/* translators: %s: quote from a review. */
+			echo '<blockquote class="obm-quote"><p>' . esc_html( sprintf( __( '“%s”', 'onix-book-manager' ), $quote['text'] ) ) . '</p>';
+			if ( '' !== $quote['url'] ) {
+				echo '<cite><a href="' . esc_url( $quote['url'] ) . '">' . esc_html( $source ) . '</a></cite>';
+			} elseif ( '' !== $source ) {
+				echo '<cite>' . esc_html( $source ) . '</cite>';
+			}
+			echo '</blockquote>';
+		}
 	}
 
 	/**

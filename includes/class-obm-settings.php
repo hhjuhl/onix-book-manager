@@ -25,6 +25,8 @@ class OBM_Settings {
 		'returns'       => '03',
 		'untaxed_price' => '',
 		'api_user'      => '',
+		'press_contact' => '',
+		'isbn_series'   => '',
 	);
 
 	/**
@@ -178,6 +180,21 @@ class OBM_Settings {
 				'title' => __( 'Contact email', 'onix-book-manager' ),
 				'id'    => 'obm_email',
 				'type'  => 'email',
+			),
+			array(
+				'title' => __( 'Press contact', 'onix-book-manager' ),
+				'desc'  => __( 'Shown on the press sheets, which anyone with the link can open. For example name, phone and email.', 'onix-book-manager' ),
+				'id'    => 'obm_press_contact',
+				'type'  => 'textarea',
+				'css'   => 'min-width:300px;height:75px',
+			),
+			array(
+				'title'       => __( 'ISBN series', 'onix-book-manager' ),
+				'desc'        => __( 'The digits that all your ISBN numbers start with, without the title number and the check digit. One series on each line.', 'onix-book-manager' ),
+				'id'          => 'obm_isbn_series',
+				'type'        => 'textarea',
+				'placeholder' => '978-87-12345',
+				'css'         => 'min-width:300px;height:75px',
 			),
 			array(
 				'type' => 'sectionend',

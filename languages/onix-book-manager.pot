@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T16:09:43+00:00\n"
-"Project-Id-Version: ONIX Book Manager for WooCommerce 0.3.2\n"
+"POT-Creation-Date: 2026-12-28T03:25:54+00:00\n"
+"Project-Id-Version: ONIX Book Manager for WooCommerce 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/onix-book-manager\n"
 "X-Domain: onix-book-manager\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -61,7 +61,7 @@ msgstr ""
 msgid "Error code %d."
 msgstr ""
 
-#: includes/class-obm-book.php:119
+#: includes/class-obm-book.php:130
 msgid "Format is disabled"
 msgstr ""
 
@@ -106,6 +106,7 @@ msgid "E-book (PDF)"
 msgstr ""
 
 #: includes/class-obm-codes.php:60
+#: includes/class-obm-press-sheet.php:88
 msgid "Author"
 msgstr ""
 
@@ -213,6 +214,55 @@ msgstr ""
 msgid "Created by mistake"
 msgstr ""
 
+#: includes/class-obm-content-editor.php:39
+#: includes/class-obm-frontend.php:45
+#: includes/class-obm-frontend.php:48
+#: includes/views/press-sheet.php:88
+msgid "Contents"
+msgstr ""
+
+#: includes/class-obm-content-editor.php:43
+msgid "Table of contents"
+msgstr ""
+
+#: includes/class-obm-content-editor.php:47
+msgid "Title of the article | Author"
+msgstr ""
+
+#: includes/class-obm-content-editor.php:48
+msgid "One article or chapter on each line. Write the author after a vertical bar."
+msgstr ""
+
+#: includes/class-obm-content-editor.php:54
+msgid "Press quotes"
+msgstr ""
+
+#: includes/class-obm-content-editor.php:60
+msgid "Add quote"
+msgstr ""
+
+#: includes/class-obm-content-editor.php:70
+msgid "Quote, without quotation marks"
+msgstr ""
+
+#: includes/class-obm-content-editor.php:71
+msgid "Reviewer and newspaper"
+msgstr ""
+
+#: includes/class-obm-content-editor.php:72
+msgid "Link to the review"
+msgstr ""
+
+#: includes/class-obm-content-editor.php:78
+#: includes/class-obm-product-editor.php:260
+#: includes/views/plan.php:203
+msgid "Remove"
+msgstr ""
+
+#: includes/class-obm-content-editor.php:130
+msgid "Open press sheet"
+msgstr ""
+
 #: includes/class-obm-converter.php:43
 msgid "Convert to book"
 msgstr ""
@@ -234,7 +284,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-obm-export.php:97
-#: includes/class-obm-export.php:394
+#: includes/class-obm-export.php:396
 msgid "ONIX export"
 msgstr ""
 
@@ -265,6 +315,7 @@ msgid "Test mode: books are sent to %s and not to the real Bogportalen."
 msgstr ""
 
 #: includes/class-obm-export.php:214
+#: includes/class-obm-plan.php:173
 msgid "Ready"
 msgstr ""
 
@@ -310,45 +361,156 @@ msgstr ""
 msgid "The connection to Bogportalen works."
 msgstr ""
 
-#: includes/class-obm-export.php:383
+#: includes/class-obm-export.php:385
 msgid "You do not have permission to export books."
 msgstr ""
 
-#: includes/class-obm-frontend.php:67
+#: includes/class-obm-frontend.php:55
+#: includes/class-obm-frontend.php:58
+#: includes/views/press-sheet.php:83
+msgid "In the press"
+msgstr ""
+
+#. translators: %s: quote from a review.
+#: includes/class-obm-frontend.php:94
+#, php-format
+msgid "“%s”"
+msgstr ""
+
+#: includes/class-obm-frontend.php:143
 #: includes/class-obm-product-editor.php:80
 #: includes/views/export.php:43
 #: includes/views/export.php:63
 msgid "Format"
 msgstr ""
 
-#: includes/class-obm-frontend.php:72
+#: includes/class-obm-frontend.php:148
 #: includes/class-obm-product-editor.php:85
 msgid "Number of pages"
 msgstr ""
 
-#: includes/class-obm-frontend.php:73
+#: includes/class-obm-frontend.php:149
 #: includes/class-obm-product-editor.php:89
+#: includes/views/plan.php:43
+#: includes/views/plan.php:70
 msgid "Publication date"
 msgstr ""
 
-#: includes/class-obm-frontend.php:74
+#: includes/class-obm-frontend.php:150
 msgid "Series"
 msgstr ""
 
-#: includes/class-obm-frontend.php:75
+#: includes/class-obm-frontend.php:151
 #: includes/class-obm-product-editor.php:115
 msgid "ISSN"
 msgstr ""
 
-#: includes/class-obm-frontend.php:76
+#: includes/class-obm-frontend.php:152
 #: includes/views/export.php:44
 #: includes/views/export.php:64
+#: includes/views/plan.php:17
+#: includes/views/plan.php:170
 msgid "ISBN"
 msgstr ""
 
-#: includes/class-obm-frontend.php:77
+#: includes/class-obm-frontend.php:153
 #: includes/class-obm-product-editor.php:119
 msgid "Subjects"
+msgstr ""
+
+#. translators: %s: ISBN
+#: includes/class-obm-isbn-list.php:140
+#, php-format
+msgid "Nothing was reserved. %s is not a valid ISBN."
+msgstr ""
+
+#. translators: %s: ISBN
+#: includes/class-obm-isbn-list.php:144
+#, php-format
+msgid "Nothing was reserved. %s is not in your ISBN series."
+msgstr ""
+
+#. translators: %s: ISBN
+#: includes/class-obm-isbn-list.php:148
+#, php-format
+msgid "Nothing was reserved. %s is already taken."
+msgstr ""
+
+#: includes/class-obm-isbn-list.php:154
+msgid "Enter at least one ISBN."
+msgstr ""
+
+#. translators: %d: number of ISBN numbers
+#: includes/class-obm-isbn-list.php:158
+#, php-format
+msgid "%d ISBN was reserved."
+msgid_plural "%d ISBNs were reserved."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: ISBN
+#: includes/class-obm-isbn-list.php:174
+#, php-format
+msgid "The reservation of %s was removed."
+msgstr ""
+
+#: includes/class-obm-plan.php:52
+msgid "Review copies sent"
+msgstr ""
+
+#: includes/class-obm-plan.php:53
+msgid "Legal deposit"
+msgstr ""
+
+#: includes/class-obm-plan.php:89
+#: includes/views/plan.php:23
+msgid "Release plan"
+msgstr ""
+
+#: includes/class-obm-plan.php:172
+#: includes/views/plan.php:72
+msgid "Missing"
+msgstr ""
+
+#: includes/class-obm-plan.php:217
+msgid "Sent"
+msgstr ""
+
+#. translators: %d: number of problems
+#: includes/class-obm-plan.php:225
+#, php-format
+msgid "%d thing is missing"
+msgid_plural "%d things are missing"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-obm-plan.php:225
+msgid "No formats"
+msgstr ""
+
+#: includes/class-obm-plan.php:231
+msgid "Ready to send"
+msgstr ""
+
+#: includes/class-obm-plan.php:231
+msgid "Changed since it was sent"
+msgstr ""
+
+#: includes/class-obm-plan.php:311
+msgid "The release plan was saved."
+msgstr ""
+
+#: includes/class-obm-plan.php:344
+msgid "You do not have permission to change the release plan."
+msgstr ""
+
+#: includes/class-obm-press-sheet.php:93
+msgid "Price"
+msgstr ""
+
+#: includes/class-obm-press-sheet.php:97
+#: includes/class-obm-settings.php:157
+msgid "Publisher"
 msgstr ""
 
 #: includes/class-obm-product-editor.php:59
@@ -356,7 +518,7 @@ msgid "ISBN-13"
 msgstr ""
 
 #: includes/class-obm-product-editor.php:68
-#: includes/class-obm-settings.php:234
+#: includes/class-obm-settings.php:251
 #: includes/class-obm-setup.php:185
 msgid "Choose…"
 msgstr ""
@@ -367,6 +529,7 @@ msgstr ""
 
 #: includes/class-obm-product-editor.php:71
 #: includes/views/export.php:42
+#: includes/views/plan.php:42
 msgid "Title"
 msgstr ""
 
@@ -461,7 +624,7 @@ msgid "Automatic, from the publication date"
 msgstr ""
 
 #: includes/class-obm-product-editor.php:140
-#: includes/class-obm-settings.php:208
+#: includes/class-obm-settings.php:225
 msgid "Discount code"
 msgstr ""
 
@@ -469,39 +632,36 @@ msgstr ""
 msgid "Book data"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:225
+#: includes/class-obm-product-editor.php:233
 msgid "Authors and editors"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:231
+#: includes/class-obm-product-editor.php:239
 msgid "Add person"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:241
+#: includes/class-obm-product-editor.php:249
 msgid "First name"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:242
+#: includes/class-obm-product-editor.php:250
 msgid "Last name or organisation"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:245
+#: includes/class-obm-product-editor.php:253
 msgid "Role"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:252
-msgid "Remove"
-msgstr ""
-
-#: includes/class-obm-product-editor.php:276
+#: includes/class-obm-product-editor.php:284
 msgid "Same as the book"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:485
+#: includes/class-obm-product-editor.php:493
+#: includes/views/plan.php:19
 msgid "Bogportalen"
 msgstr ""
 
-#: includes/class-obm-product-editor.php:491
+#: includes/class-obm-product-editor.php:499
 msgid "Go to ONIX export"
 msgstr ""
 
@@ -513,115 +673,128 @@ msgstr ""
 msgid "Book (several formats)"
 msgstr ""
 
-#: includes/class-obm-settings.php:135
+#: includes/class-obm-settings.php:137
 msgid "Books and ONIX"
 msgstr ""
 
-#: includes/class-obm-settings.php:155
-msgid "Publisher"
-msgstr ""
-
-#: includes/class-obm-settings.php:160
+#: includes/class-obm-settings.php:162
 msgid "Publisher name"
 msgstr ""
 
-#: includes/class-obm-settings.php:166
+#: includes/class-obm-settings.php:168
 msgid "Imprint"
 msgstr ""
 
-#: includes/class-obm-settings.php:167
+#: includes/class-obm-settings.php:169
 msgid "The name shown on the books. Leave empty to use the publisher name."
 msgstr ""
 
-#: includes/class-obm-settings.php:173
+#: includes/class-obm-settings.php:175
 msgid "Contact person"
 msgstr ""
 
-#: includes/class-obm-settings.php:178
+#: includes/class-obm-settings.php:180
 msgid "Contact email"
 msgstr ""
 
-#: includes/class-obm-settings.php:187
-msgid "Bogportalen (DBK)"
+#: includes/class-obm-settings.php:185
+#: includes/views/press-sheet.php:94
+msgid "Press contact"
+msgstr ""
+
+#: includes/class-obm-settings.php:186
+msgid "Shown on the press sheets, which anyone with the link can open. For example name, phone and email."
 msgstr ""
 
 #: includes/class-obm-settings.php:192
-msgid "DBK customer number"
+msgid "ISBN series"
 msgstr ""
 
-#: includes/class-obm-settings.php:197
-msgid "Orders are shipped by"
-msgstr ""
-
-#: includes/class-obm-settings.php:202
-msgid "DBK"
-msgstr ""
-
-#: includes/class-obm-settings.php:203
-msgid "Dafolo"
+#: includes/class-obm-settings.php:193
+msgid "The digits that all your ISBN numbers start with, without the title number and the check digit. One series on each line."
 msgstr ""
 
 #: includes/class-obm-settings.php:204
-msgid "The publisher"
+msgid "Bogportalen (DBK)"
 msgstr ""
 
 #: includes/class-obm-settings.php:209
-msgid "The letter agreed with DBK. It can be changed on each book."
+msgid "DBK customer number"
 msgstr ""
 
-#: includes/class-obm-settings.php:216
-msgid "Returns from bookshops"
+#: includes/class-obm-settings.php:214
+msgid "Orders are shipped by"
+msgstr ""
+
+#: includes/class-obm-settings.php:219
+msgid "DBK"
+msgstr ""
+
+#: includes/class-obm-settings.php:220
+msgid "Dafolo"
 msgstr ""
 
 #: includes/class-obm-settings.php:221
+msgid "The publisher"
+msgstr ""
+
+#: includes/class-obm-settings.php:226
+msgid "The letter agreed with DBK. It can be changed on each book."
+msgstr ""
+
+#: includes/class-obm-settings.php:233
+msgid "Returns from bookshops"
+msgstr ""
+
+#: includes/class-obm-settings.php:238
 msgid "Can be returned"
 msgstr ""
 
-#: includes/class-obm-settings.php:222
+#: includes/class-obm-settings.php:239
 msgid "Cannot be returned"
 msgstr ""
 
-#: includes/class-obm-settings.php:223
+#: includes/class-obm-settings.php:240
 msgid "Return of covers"
 msgstr ""
 
-#: includes/class-obm-settings.php:227
+#: includes/class-obm-settings.php:244
 msgid "Prices when WooCommerce taxes are off"
 msgstr ""
 
-#: includes/class-obm-settings.php:228
+#: includes/class-obm-settings.php:245
 msgid "Bogportalen needs prices without VAT. When WooCommerce calculates taxes, its tax rates are used instead."
 msgstr ""
 
-#: includes/class-obm-settings.php:235
+#: includes/class-obm-settings.php:252
 msgid "My prices include 25% VAT"
 msgstr ""
 
-#: includes/class-obm-settings.php:236
+#: includes/class-obm-settings.php:253
 msgid "My prices are without VAT"
 msgstr ""
 
-#: includes/class-obm-settings.php:244
+#: includes/class-obm-settings.php:261
 msgid "Access to Bogportalen"
 msgstr ""
 
-#: includes/class-obm-settings.php:250
+#: includes/class-obm-settings.php:267
 msgid "API username"
 msgstr ""
 
-#: includes/class-obm-settings.php:257
+#: includes/class-obm-settings.php:274
 msgid "API password"
 msgstr ""
 
-#: includes/class-obm-settings.php:262
+#: includes/class-obm-settings.php:279
 msgid "Saved. Type to replace it."
 msgstr ""
 
-#: includes/class-obm-settings.php:279
+#: includes/class-obm-settings.php:296
 msgid "DBK hands out the username and password for the API. They may differ from your own login to Bogportalen."
 msgstr ""
 
-#: includes/class-obm-settings.php:284
+#: includes/class-obm-settings.php:301
 msgid "Test the connection"
 msgstr ""
 
@@ -749,6 +922,8 @@ msgid "Finish the settings before you export:"
 msgstr ""
 
 #: includes/views/export.php:28
+#: includes/views/plan.php:122
+#: includes/views/plan.php:135
 msgid "Open settings"
 msgstr ""
 
@@ -771,6 +946,7 @@ msgid "Last sent"
 msgstr ""
 
 #: includes/views/export.php:61
+#: includes/views/plan.php:68
 msgid "Show more details"
 msgstr ""
 
@@ -784,4 +960,134 @@ msgstr ""
 
 #: includes/views/export.php:77
 msgid "Enter the API login from DBK to send books directly."
+msgstr ""
+
+#: includes/views/plan.php:18
+msgid "Cover"
+msgstr ""
+
+#: includes/views/plan.php:24
+msgid "Add book"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/views/plan.php:29
+#, php-format
+msgid "Forthcoming books, and books published in the last %d days. A draft is shown as soon as its product type is Book."
+msgstr ""
+
+#: includes/views/plan.php:34
+msgid "No books are planned."
+msgstr ""
+
+#: includes/views/plan.php:64
+msgid "(no title)"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/views/plan.php:80
+#, php-format
+msgid "In %d day"
+msgid_plural "In %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/views/plan.php:82
+msgid "Today"
+msgstr ""
+
+#: includes/views/plan.php:82
+msgid "Published"
+msgstr ""
+
+#: includes/views/plan.php:112
+msgid "Save plan"
+msgstr ""
+
+#: includes/views/plan.php:113
+msgid "Rules for legal deposit at the Royal Danish Library"
+msgstr ""
+
+#: includes/views/plan.php:118
+msgid "ISBN numbers"
+msgstr ""
+
+#: includes/views/plan.php:121
+msgid "Enter your ISBN series in the settings to see which numbers are used and free."
+msgstr ""
+
+#. translators: %s: ISBN series
+#: includes/views/plan.php:133
+#, php-format
+msgid "The ISBN series %s is not valid. It must start with 978 or 979 and have 9 to 11 digits."
+msgstr ""
+
+#. translators: 1: number of taken ISBN numbers, 2: number of free ISBN numbers
+#: includes/views/plan.php:150
+#, php-format
+msgid "Taken: %1$d. Free: %2$d."
+msgstr ""
+
+#. translators: %s: ISBN
+#: includes/views/plan.php:158
+#, php-format
+msgid "Next free number: %s. Show all free numbers"
+msgstr ""
+
+#: includes/views/plan.php:171
+msgid "Used by"
+msgstr ""
+
+#: includes/views/plan.php:190
+msgid "in the trash"
+msgstr ""
+
+#. translators: %s: what the ISBN is reserved for
+#: includes/views/plan.php:200
+#, php-format
+msgid "Reserved: %s"
+msgstr ""
+
+#: includes/views/plan.php:200
+msgid "Reserved"
+msgstr ""
+
+#: includes/views/plan.php:217
+msgid "Reserve ISBN numbers"
+msgstr ""
+
+#: includes/views/plan.php:218
+msgid "Use this for planned books, and for numbers used on books that are not in the shop."
+msgstr ""
+
+#: includes/views/plan.php:223
+msgid "ISBN, one on each line"
+msgstr ""
+
+#: includes/views/plan.php:227
+msgid "Used for"
+msgstr ""
+
+#: includes/views/plan.php:230
+msgid "Reserve"
+msgstr ""
+
+#: includes/views/press-sheet.php:26
+msgid "Press sheet"
+msgstr ""
+
+#: includes/views/press-sheet.php:54
+msgid "Print or save as PDF"
+msgstr ""
+
+#: includes/views/press-sheet.php:56
+msgid "Download the cover"
+msgstr ""
+
+#: includes/views/press-sheet.php:59
+msgid "The book is not published. Send this sheet as a PDF, because others cannot open the link yet."
+msgstr ""
+
+#: includes/views/press-sheet.php:78
+msgid "About the book"
 msgstr ""

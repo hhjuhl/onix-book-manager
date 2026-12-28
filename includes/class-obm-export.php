@@ -340,11 +340,13 @@ class OBM_Export {
 	/**
 	 * Go to a screen and show a message there.
 	 *
+	 * @since 0.3.0
+	 *
 	 * @param string          $url    Screen.
 	 * @param string|WP_Error $result Success message or error.
 	 * @return void
 	 */
-	private static function redirect( string $url, $result ): void {
+	public static function redirect( string $url, $result ): void {
 		$notice = array(
 			'type'    => is_wp_error( $result ) ? 'error' : 'success',
 			'message' => is_wp_error( $result ) ? $result->get_error_message() : $result,
