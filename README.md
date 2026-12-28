@@ -27,6 +27,9 @@ Nederst i **Bogdata** kan I skrive indholdsfortegnelse og pressecitater, som vis
 åbner **Åbn presseark** en side med omslag, fakta, omtale og citater, som kan gemmes som PDF eller sendes som link.
 Pressekontakten skrives i indstillingerne.
 
+**Produkter > Udgivelsesplan** viser, hvad kommende bøger mangler, og hvilke ISBN-numre der er ledige. Skriv først jeres
+ISBN-serie i indstillingerne. Numre, der er brugt på bøger uden for butikken, reserveres nederst på siden.
+
 Varesiderne får automatisk strukturerede bogdata (schema.org) til søgemaskiner. Det virker sammen med Rank Math,
 The SEO Framework eller WooCommerce alene og kræver ingen opsætning.
 

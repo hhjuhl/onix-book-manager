@@ -3,6 +3,14 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Until 1.0.0, a minor version may change stored data or hooks.
 
+## [0.6.0] - 2026-12-28
+
+### Added
+
+- Release plan under Products. It shows what forthcoming and recent books miss, and whether they are sent to Bogportalen.
+  Review copies and legal deposit are ticked off by hand.
+- List of used, reserved and free ISBN numbers, and a setting for the publisher's ISBN series.
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

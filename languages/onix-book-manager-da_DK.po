@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: ONIX Book Manager 0.5.0\n"
+"Project-Id-Version: ONIX Book Manager 0.6.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-26T12:50:00+00:00\n"
-"PO-Revision-Date: 2026-12-27T09:55:11+00:00\n"
+"PO-Revision-Date: 2026-12-28T03:25:54+00:00\n"
 "Last-Translator: \n"
 "Language-Team: Dansk\n"
 "Language: da_DK\n"
@@ -258,7 +258,7 @@ msgid "Link to the review"
 msgstr "Link til anmeldelsen"
 
 #: includes/class-obm-content-editor.php:78
-#: includes/class-obm-product-editor.php:260
+#: includes/class-obm-product-editor.php:260 includes/views/plan.php:203
 msgid "Remove"
 msgstr "Fjern"
 
@@ -289,7 +289,7 @@ msgstr[0] ""
 msgstr[1] ""
 "%d blev sprunget over. Kun simple og variable varer kan konverteres."
 
-#: includes/class-obm-export.php:97 includes/class-obm-export.php:394
+#: includes/class-obm-export.php:97 includes/class-obm-export.php:396
 msgid "ONIX export"
 msgstr "ONIX-eksport"
 
@@ -323,7 +323,7 @@ msgstr ""
 msgid "Test mode: books are sent to %s and not to the real Bogportalen."
 msgstr "Testtilstand: Bøger sendes til %s og ikke til den rigtige Bogportal."
 
-#: includes/class-obm-export.php:214
+#: includes/class-obm-export.php:214 includes/class-obm-plan.php:173
 msgid "Ready"
 msgstr "Klar"
 
@@ -369,7 +369,7 @@ msgstr "Du har ikke rettighed til at ændre indstillingerne."
 msgid "The connection to Bogportalen works."
 msgstr "Forbindelsen til Bogportalen virker."
 
-#: includes/class-obm-export.php:383
+#: includes/class-obm-export.php:385
 msgid "You do not have permission to export books."
 msgstr "Du har ikke rettighed til at eksportere bøger."
 
@@ -396,7 +396,8 @@ msgid "Number of pages"
 msgstr "Sideantal"
 
 #: includes/class-obm-frontend.php:149
-#: includes/class-obm-product-editor.php:89
+#: includes/class-obm-product-editor.php:89 includes/views/plan.php:43
+#: includes/views/plan.php:70
 msgid "Publication date"
 msgstr "Udgivelsesdato"
 
@@ -410,7 +411,8 @@ msgid "ISSN"
 msgstr "ISSN"
 
 #: includes/class-obm-frontend.php:152 includes/views/export.php:44
-#: includes/views/export.php:64
+#: includes/views/export.php:64 includes/views/plan.php:17
+#: includes/views/plan.php:170
 msgid "ISBN"
 msgstr "ISBN"
 
@@ -419,11 +421,95 @@ msgstr "ISBN"
 msgid "Subjects"
 msgstr "Emner"
 
+#. translators: %s: ISBN
+#: includes/class-obm-isbn-list.php:140
+#, php-format
+msgid "Nothing was reserved. %s is not a valid ISBN."
+msgstr "Intet blev reserveret. %s er ikke et gyldigt ISBN."
+
+#. translators: %s: ISBN
+#: includes/class-obm-isbn-list.php:144
+#, php-format
+msgid "Nothing was reserved. %s is not in your ISBN series."
+msgstr "Intet blev reserveret. %s er ikke i jeres ISBN-serie."
+
+#. translators: %s: ISBN
+#: includes/class-obm-isbn-list.php:148
+#, php-format
+msgid "Nothing was reserved. %s is already taken."
+msgstr "Intet blev reserveret. %s er allerede optaget."
+
+#: includes/class-obm-isbn-list.php:154
+msgid "Enter at least one ISBN."
+msgstr "Skriv mindst ét ISBN."
+
+#. translators: %d: number of ISBN numbers
+#: includes/class-obm-isbn-list.php:158
+#, php-format
+msgid "%d ISBN was reserved."
+msgid_plural "%d ISBNs were reserved."
+msgstr[0] "%d ISBN er reserveret."
+msgstr[1] "%d ISBN-numre er reserveret."
+
+#. translators: %s: ISBN
+#: includes/class-obm-isbn-list.php:174
+#, php-format
+msgid "The reservation of %s was removed."
+msgstr "Reservationen af %s er fjernet."
+
+#: includes/class-obm-plan.php:52
+msgid "Review copies sent"
+msgstr "Sendt til anmeldere"
+
+#: includes/class-obm-plan.php:53
+msgid "Legal deposit"
+msgstr "Pligtafleveret"
+
+#: includes/class-obm-plan.php:89 includes/views/plan.php:23
+msgid "Release plan"
+msgstr "Udgivelsesplan"
+
+#: includes/class-obm-plan.php:172 includes/views/plan.php:72
+msgid "Missing"
+msgstr "Mangler"
+
+#: includes/class-obm-plan.php:217
+msgid "Sent"
+msgstr "Sendt"
+
+#. translators: %d: number of problems
+#: includes/class-obm-plan.php:225
+#, php-format
+msgid "%d thing is missing"
+msgid_plural "%d things are missing"
+msgstr[0] "%d ting mangler"
+msgstr[1] "%d ting mangler"
+
+#: includes/class-obm-plan.php:225
+msgid "No formats"
+msgstr "Ingen formater"
+
+#: includes/class-obm-plan.php:231
+msgid "Ready to send"
+msgstr "Klar til at sende"
+
+#: includes/class-obm-plan.php:231
+msgid "Changed since it was sent"
+msgstr "Ændret, siden den blev sendt"
+
+#: includes/class-obm-plan.php:311
+msgid "The release plan was saved."
+msgstr "Udgivelsesplanen er gemt."
+
+#: includes/class-obm-plan.php:344
+msgid "You do not have permission to change the release plan."
+msgstr "Du har ikke rettigheder til at ændre udgivelsesplanen."
+
 #: includes/class-obm-press-sheet.php:93
 msgid "Price"
 msgstr "Pris"
 
-#: includes/class-obm-press-sheet.php:97 includes/class-obm-settings.php:156
+#: includes/class-obm-press-sheet.php:97 includes/class-obm-settings.php:157
 msgid "Publisher"
 msgstr "Forlag"
 
@@ -432,7 +518,7 @@ msgid "ISBN-13"
 msgstr "ISBN-13"
 
 #: includes/class-obm-product-editor.php:68
-#: includes/class-obm-settings.php:242 includes/class-obm-setup.php:185
+#: includes/class-obm-settings.php:251 includes/class-obm-setup.php:185
 msgid "Choose…"
 msgstr "Vælg…"
 
@@ -441,6 +527,7 @@ msgid "Same as the settings"
 msgstr "Som i indstillingerne"
 
 #: includes/class-obm-product-editor.php:71 includes/views/export.php:42
+#: includes/views/plan.php:42
 msgid "Title"
 msgstr "Titel"
 
@@ -534,7 +621,7 @@ msgid "Automatic, from the publication date"
 msgstr "Automatisk ud fra udgivelsesdatoen"
 
 #: includes/class-obm-product-editor.php:140
-#: includes/class-obm-settings.php:216
+#: includes/class-obm-settings.php:225
 msgid "Discount code"
 msgstr "Rabatkode"
 
@@ -566,7 +653,7 @@ msgstr "Rolle"
 msgid "Same as the book"
 msgstr "Som bogen"
 
-#: includes/class-obm-product-editor.php:493
+#: includes/class-obm-product-editor.php:493 includes/views/plan.php:19
 msgid "Bogportalen"
 msgstr "Bogportalen"
 
@@ -582,37 +669,37 @@ msgstr "Bog"
 msgid "Book (several formats)"
 msgstr "Bog (flere formater)"
 
-#: includes/class-obm-settings.php:136
+#: includes/class-obm-settings.php:137
 msgid "Books and ONIX"
 msgstr "Bøger og ONIX"
 
-#: includes/class-obm-settings.php:161
+#: includes/class-obm-settings.php:162
 msgid "Publisher name"
 msgstr "Forlagets navn"
 
-#: includes/class-obm-settings.php:167
+#: includes/class-obm-settings.php:168
 msgid "Imprint"
 msgstr "Imprint"
 
-#: includes/class-obm-settings.php:168
+#: includes/class-obm-settings.php:169
 msgid "The name shown on the books. Leave empty to use the publisher name."
 msgstr ""
 "Det navn, der står på bøgerne. Lad feltet være tomt for at bruge forlagets "
 "navn."
 
-#: includes/class-obm-settings.php:174
+#: includes/class-obm-settings.php:175
 msgid "Contact person"
 msgstr "Kontaktperson"
 
-#: includes/class-obm-settings.php:179
+#: includes/class-obm-settings.php:180
 msgid "Contact email"
 msgstr "Kontaktmail"
 
-#: includes/class-obm-settings.php:184 includes/views/press-sheet.php:94
+#: includes/class-obm-settings.php:185 includes/views/press-sheet.php:94
 msgid "Press contact"
 msgstr "Pressekontakt"
 
-#: includes/class-obm-settings.php:185
+#: includes/class-obm-settings.php:186
 msgid ""
 "Shown on the press sheets, which anyone with the link can open. For example "
 "name, phone and email."
@@ -620,55 +707,67 @@ msgstr ""
 "Vises på pressearkene, som alle med linket kan åbne. Skriv for eksempel "
 "navn, telefon og e-mail."
 
-#: includes/class-obm-settings.php:195
+#: includes/class-obm-settings.php:192
+msgid "ISBN series"
+msgstr "ISBN-serie"
+
+#: includes/class-obm-settings.php:193
+msgid ""
+"The digits that all your ISBN numbers start with, without the title number "
+"and the check digit. One series on each line."
+msgstr ""
+"De cifre, som alle jeres ISBN-numre begynder med, uden titelnummer og "
+"kontrolciffer. Én serie på hver linje."
+
+#: includes/class-obm-settings.php:204
 msgid "Bogportalen (DBK)"
 msgstr "Bogportalen (DBK)"
 
-#: includes/class-obm-settings.php:200
+#: includes/class-obm-settings.php:209
 msgid "DBK customer number"
 msgstr "Kundenummer hos DBK"
 
-#: includes/class-obm-settings.php:205
+#: includes/class-obm-settings.php:214
 msgid "Orders are shipped by"
 msgstr "Ordrer ekspederes af"
 
-#: includes/class-obm-settings.php:210
+#: includes/class-obm-settings.php:219
 msgid "DBK"
 msgstr "DBK"
 
-#: includes/class-obm-settings.php:211
+#: includes/class-obm-settings.php:220
 msgid "Dafolo"
 msgstr "Dafolo"
 
-#: includes/class-obm-settings.php:212
+#: includes/class-obm-settings.php:221
 msgid "The publisher"
 msgstr "Forlaget selv"
 
-#: includes/class-obm-settings.php:217
+#: includes/class-obm-settings.php:226
 msgid "The letter agreed with DBK. It can be changed on each book."
 msgstr "Bogstavet, I har aftalt med DBK. Det kan ændres på den enkelte bog."
 
-#: includes/class-obm-settings.php:224
+#: includes/class-obm-settings.php:233
 msgid "Returns from bookshops"
 msgstr "Returnering fra boghandlere"
 
-#: includes/class-obm-settings.php:229
+#: includes/class-obm-settings.php:238
 msgid "Can be returned"
 msgstr "Kan returneres"
 
-#: includes/class-obm-settings.php:230
+#: includes/class-obm-settings.php:239
 msgid "Cannot be returned"
 msgstr "Kan ikke returneres"
 
-#: includes/class-obm-settings.php:231
+#: includes/class-obm-settings.php:240
 msgid "Return of covers"
 msgstr "Retur af bagsider"
 
-#: includes/class-obm-settings.php:235
+#: includes/class-obm-settings.php:244
 msgid "Prices when WooCommerce taxes are off"
 msgstr "Priser, når moms er slået fra i WooCommerce"
 
-#: includes/class-obm-settings.php:236
+#: includes/class-obm-settings.php:245
 msgid ""
 "Bogportalen needs prices without VAT. When WooCommerce calculates taxes, its"
 " tax rates are used instead."
@@ -676,31 +775,31 @@ msgstr ""
 "Bogportalen skal have priser uden moms. Når WooCommerce beregner moms, "
 "bruges satserne derfra i stedet."
 
-#: includes/class-obm-settings.php:243
+#: includes/class-obm-settings.php:252
 msgid "My prices include 25% VAT"
 msgstr "Mine priser er inklusive 25 % moms"
 
-#: includes/class-obm-settings.php:244
+#: includes/class-obm-settings.php:253
 msgid "My prices are without VAT"
 msgstr "Mine priser er uden moms"
 
-#: includes/class-obm-settings.php:252
+#: includes/class-obm-settings.php:261
 msgid "Access to Bogportalen"
 msgstr "Adgang til Bogportalen"
 
-#: includes/class-obm-settings.php:258
+#: includes/class-obm-settings.php:267
 msgid "API username"
 msgstr "API-brugernavn"
 
-#: includes/class-obm-settings.php:265
+#: includes/class-obm-settings.php:274
 msgid "API password"
 msgstr "API-adgangskode"
 
-#: includes/class-obm-settings.php:270
+#: includes/class-obm-settings.php:279
 msgid "Saved. Type to replace it."
 msgstr "Gemt. Skriv for at erstatte den."
 
-#: includes/class-obm-settings.php:287
+#: includes/class-obm-settings.php:296
 msgid ""
 "DBK hands out the username and password for the API. They may differ from "
 "your own login to Bogportalen."
@@ -708,7 +807,7 @@ msgstr ""
 "DBK udleverer brugernavn og adgangskode til API'et. De kan være andre end "
 "jeres eget login til Bogportalen."
 
-#: includes/class-obm-settings.php:292
+#: includes/class-obm-settings.php:301
 msgid "Test the connection"
 msgstr "Test forbindelsen"
 
@@ -837,7 +936,8 @@ msgstr "ONIX-eksport til Bogportalen"
 msgid "Finish the settings before you export:"
 msgstr "Udfyld indstillingerne, før du eksporterer:"
 
-#: includes/views/export.php:28
+#: includes/views/export.php:28 includes/views/plan.php:122
+#: includes/views/plan.php:135
 msgid "Open settings"
 msgstr "Åbn indstillinger"
 
@@ -861,7 +961,7 @@ msgstr "Pris uden moms"
 msgid "Last sent"
 msgstr "Senest sendt"
 
-#: includes/views/export.php:61
+#: includes/views/export.php:61 includes/views/plan.php:68
 msgid "Show more details"
 msgstr "Vis flere detaljer"
 
@@ -876,6 +976,132 @@ msgstr "Hent ONIX-fil"
 #: includes/views/export.php:77
 msgid "Enter the API login from DBK to send books directly."
 msgstr "Indtast API-login fra DBK for at sende bøger direkte."
+
+#: includes/views/plan.php:18
+msgid "Cover"
+msgstr "Omslag"
+
+#: includes/views/plan.php:24
+msgid "Add book"
+msgstr "Tilføj bog"
+
+#. translators: %d: number of days
+#: includes/views/plan.php:29
+#, php-format
+msgid ""
+"Forthcoming books, and books published in the last %d days. A draft is shown"
+" as soon as its product type is Book."
+msgstr ""
+"Kommende bøger og bøger fra de sidste %d dage. En kladde vises, så snart "
+"varetypen er Bog."
+
+#: includes/views/plan.php:34
+msgid "No books are planned."
+msgstr "Ingen bøger er planlagt."
+
+#: includes/views/plan.php:64
+msgid "(no title)"
+msgstr "(ingen titel)"
+
+#. translators: %d: number of days
+#: includes/views/plan.php:80
+#, php-format
+msgid "In %d day"
+msgid_plural "In %d days"
+msgstr[0] "Om %d dag"
+msgstr[1] "Om %d dage"
+
+#: includes/views/plan.php:82
+msgid "Today"
+msgstr "I dag"
+
+#: includes/views/plan.php:82
+msgid "Published"
+msgstr "Udkommet"
+
+#: includes/views/plan.php:112
+msgid "Save plan"
+msgstr "Gem plan"
+
+#: includes/views/plan.php:113
+msgid "Rules for legal deposit at the Royal Danish Library"
+msgstr "Regler for pligtaflevering hos Det Kgl. Bibliotek"
+
+#: includes/views/plan.php:118
+msgid "ISBN numbers"
+msgstr "ISBN-numre"
+
+#: includes/views/plan.php:121
+msgid ""
+"Enter your ISBN series in the settings to see which numbers are used and "
+"free."
+msgstr ""
+"Skriv jeres ISBN-serie i indstillingerne for at se, hvilke numre der er "
+"brugt og ledige."
+
+#. translators: %s: ISBN series
+#: includes/views/plan.php:133
+#, php-format
+msgid ""
+"The ISBN series %s is not valid. It must start with 978 or 979 and have 9 to"
+" 11 digits."
+msgstr ""
+"ISBN-serien %s er ikke gyldig. Den skal begynde med 978 eller 979 og have 9 "
+"til 11 cifre."
+
+#. translators: 1: number of taken ISBN numbers, 2: number of free ISBN
+#. numbers
+#: includes/views/plan.php:150
+#, php-format
+msgid "Taken: %1$d. Free: %2$d."
+msgstr "Optaget: %1$d. Ledige: %2$d."
+
+#. translators: %s: ISBN
+#: includes/views/plan.php:158
+#, php-format
+msgid "Next free number: %s. Show all free numbers"
+msgstr "Næste ledige nummer: %s. Vis alle ledige numre"
+
+#: includes/views/plan.php:171
+msgid "Used by"
+msgstr "Bruges af"
+
+#: includes/views/plan.php:190
+msgid "in the trash"
+msgstr "i papirkurven"
+
+#. translators: %s: what the ISBN is reserved for
+#: includes/views/plan.php:200
+#, php-format
+msgid "Reserved: %s"
+msgstr "Reserveret: %s"
+
+#: includes/views/plan.php:200
+msgid "Reserved"
+msgstr "Reserveret"
+
+#: includes/views/plan.php:217
+msgid "Reserve ISBN numbers"
+msgstr "Reservér ISBN-numre"
+
+#: includes/views/plan.php:218
+msgid ""
+"Use this for planned books, and for numbers used on books that are not in "
+"the shop."
+msgstr ""
+"Brug det til planlagte bøger og til numre på bøger, som ikke er i butikken."
+
+#: includes/views/plan.php:223
+msgid "ISBN, one on each line"
+msgstr "ISBN, ét på hver linje"
+
+#: includes/views/plan.php:227
+msgid "Used for"
+msgstr "Bruges til"
+
+#: includes/views/plan.php:230
+msgid "Reserve"
+msgstr "Reservér"
 
 #: includes/views/press-sheet.php:26
 msgid "Press sheet"

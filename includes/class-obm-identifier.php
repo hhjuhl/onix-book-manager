@@ -39,11 +39,23 @@ class OBM_Identifier {
 		if ( ! preg_match( '/^\d{13}$/', $value ) ) {
 			return false;
 		}
+		return self::check_digit( substr( $value, 0, 12 ) ) === $value[12];
+	}
+
+	/**
+	 * Check digit of an EAN-13.
+	 *
+	 * @since 0.6.0
+	 *
+	 * @param string $digits First 12 digits.
+	 * @return string
+	 */
+	public static function check_digit( string $digits ): string {
 		$sum = 0;
-		for ( $i = 0; $i < 13; ++$i ) {
-			$sum += (int) $value[ $i ] * ( $i % 2 ? 3 : 1 );
+		for ( $i = 0; $i < 12; ++$i ) {
+			$sum += (int) $digits[ $i ] * ( $i % 2 ? 3 : 1 );
 		}
-		return 0 === $sum % 10;
+		return (string) ( ( 10 - $sum % 10 ) % 10 );
 	}
 
 	/**

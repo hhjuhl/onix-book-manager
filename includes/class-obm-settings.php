@@ -26,6 +26,7 @@ class OBM_Settings {
 		'untaxed_price' => '',
 		'api_user'      => '',
 		'press_contact' => '',
+		'isbn_series'   => '',
 	);
 
 	/**
@@ -186,6 +187,14 @@ class OBM_Settings {
 				'id'    => 'obm_press_contact',
 				'type'  => 'textarea',
 				'css'   => 'min-width:300px;height:75px',
+			),
+			array(
+				'title'       => __( 'ISBN series', 'onix-book-manager' ),
+				'desc'        => __( 'The digits that all your ISBN numbers start with, without the title number and the check digit. One series on each line.', 'onix-book-manager' ),
+				'id'          => 'obm_isbn_series',
+				'type'        => 'textarea',
+				'placeholder' => '978-87-12345',
+				'css'         => 'min-width:300px;height:75px',
 			),
 			array(
 				'type' => 'sectionend',

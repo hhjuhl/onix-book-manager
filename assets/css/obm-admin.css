@@ -47,6 +47,15 @@
 	margin: 0 0 4px;
 }
 
+.obm-isbn-table {
+	max-width: 800px;
+}
+
+.obm-free summary {
+	cursor: pointer;
+	margin-bottom: 12px;
+}
+
 .obm-ready {
 	color: #007017;
 	font-weight: 600;
