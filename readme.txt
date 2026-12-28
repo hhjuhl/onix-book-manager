@@ -3,7 +3,7 @@ Contributors: hhjuhl
 Tags: woocommerce, books, onix, isbn, publishing
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 Requires PHP: 8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -62,6 +62,11 @@ The settings are removed. Book data stays on the products.
 Books with several formats are sold without a choice of format, possibly at the lowest price. Set them to draft first if the plugin will be off for a while. The formats return when the plugin is activated.
 
 == Changelog ==
+
+= 0.6.1 =
+*   Names with "(red.)" become editors when products are converted, and editors keep their page in the shop.
+*   Structured data links to the author's page.
+*   Conversion reuses subtitles from the plugin "Product Subtitle for WooCommerce".
 
 = 0.6.0 =
 *   Release plan with a checklist for each book.

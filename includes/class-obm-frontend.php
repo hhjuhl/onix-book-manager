@@ -27,6 +27,30 @@ class OBM_Frontend {
 	}
 
 	/**
+	 * Leave editors out of the row with authors, because they have a row of their own.
+	 *
+	 * @param array                $rows    Rows.
+	 * @param WC_Product           $product Book.
+	 * @param array<string,string> $editors Editors by name.
+	 * @return array
+	 */
+	private static function without_editors( array $rows, WC_Product $product, array $editors ): array {
+		$terms   = wc_get_product_terms( $product->get_id(), 'pa_forfatter' );
+		$authors = array_filter( $terms, static fn( WP_Term $term ): bool => ! isset( $editors[ OBM_Book::without_editor_mark( $term->name ) ] ) );
+		if ( ! $authors ) {
+			unset( $rows['attribute_pa_forfatter'] );
+		} elseif ( count( $authors ) < count( $terms ) ) {
+			$links = array();
+			foreach ( $authors as $term ) {
+				$url     = is_taxonomy_viewable( 'pa_forfatter' ) ? get_term_link( $term ) : '';
+				$links[] = is_string( $url ) && '' !== $url ? '<a href="' . esc_url( $url ) . '" rel="tag">' . esc_html( $term->name ) . '</a>' : esc_html( $term->name );
+			}
+			$rows['attribute_pa_forfatter']['value'] = '<p>' . implode( ', ', $links ) . '</p>';
+		}
+		return $rows;
+	}
+
+	/**
 	 * Add tabs with the contents and the press quotes, when the book has any.
 	 *
 	 * @since 0.5.0
@@ -134,15 +158,24 @@ class OBM_Frontend {
 		}
 		$contributors = array();
 		foreach ( $book->contributors() as $contributor ) {
-			$contributors[ $contributor['role'] ][] = trim( $contributor['first'] . ' ' . $contributor['last'] );
+			$name = trim( $contributor['first'] . ' ' . $contributor['last'] );
+			$url  = $book->contributor_url( $contributor );
+			// The name is the key, so a person is listed once in each role.
+			$contributors[ $contributor['role'] ][ $name ] = '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a>' : esc_html( $name );
+		}
+		if ( isset( $rows['attribute_pa_forfatter'], $contributors['B11'] ) ) {
+			$rows = self::without_editors( $rows, $product, array_diff_key( $contributors['B11'], $contributors['A01'] ?? array() ) );
 		}
 		$date = $book->get( 'publication_date' );
 
 		// Authors are shown by the "Forfatter" attribute, formats of several-format books by "Format".
 		unset( $contributors['A01'] );
-		$new = array( 'format' => array( __( 'Format', 'onix-book-manager' ), $single ? $book->format_name() : '' ) );
+		$html = array();
+		$new  = array( 'format' => array( __( 'Format', 'onix-book-manager' ), $single ? $book->format_name() : '' ) );
 		foreach ( $contributors as $role => $names ) {
-			$new[ 'role_' . strtolower( $role ) ] = array( OBM_Codes::roles()[ $role ], implode( ', ', $names ) );
+			$key          = 'role_' . strtolower( $role );
+			$html[ $key ] = implode( ', ', $names );
+			$new[ $key ]  = array( OBM_Codes::roles()[ $role ], $html[ $key ] );
 		}
 		$new += array(
 			'pages'            => array( __( 'Number of pages', 'onix-book-manager' ), $book->get( 'pages' ) ),
@@ -161,7 +194,7 @@ class OBM_Frontend {
 			if ( '' !== $value && ! in_array( mb_strtolower( $label ), $labels, true ) ) {
 				$rows[ 'obm_' . $key ] = array(
 					'label' => esc_html( $label ),
-					'value' => esc_html( $value ),
+					'value' => $html[ $key ] ?? esc_html( $value ),
 				);
 			}
 		}

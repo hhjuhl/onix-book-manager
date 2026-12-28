@@ -169,7 +169,7 @@ class OBM_Schema {
 		);
 
 		foreach ( $book->contributors() as $contributor ) {
-			$data[ self::ROLES[ $contributor['role'] ] ?? 'contributor' ][] = self::contributor( $contributor );
+			$data[ self::ROLES[ $contributor['role'] ] ?? 'contributor' ][] = self::filled( self::contributor( $contributor ) + array( 'url' => $book->contributor_url( $contributor ) ) );
 		}
 		if ( '' !== $publisher ) {
 			$data['publisher'] = array(

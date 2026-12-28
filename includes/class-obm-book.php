@@ -208,6 +208,44 @@ class OBM_Book {
 	}
 
 	/**
+	 * Remove a mark such as "(red.)" after a name.
+	 *
+	 * @since 0.6.1
+	 *
+	 * @param string $name Name as it is written in the shop.
+	 * @return string
+	 */
+	public static function without_editor_mark( string $name ): string {
+		$name = html_entity_decode( $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		return trim( (string) preg_replace( '/(?:\s*[(\[]\s*(?:red|redaktør|eds?)\.?\s*[)\]]|,\s*red\.?)\s*$/iu', '', $name ) );
+	}
+
+	/**
+	 * Address of the person's page, which lists their books in the shop.
+	 *
+	 * @since 0.6.1
+	 *
+	 * @param array{role:string,first:string,last:string} $contributor Contributor.
+	 * @return string An empty string when the person has no page.
+	 */
+	public function contributor_url( array $contributor ): string {
+		if ( ! is_taxonomy_viewable( 'pa_forfatter' ) ) {
+			return '';
+		}
+		$name = trim( $contributor['first'] . ' ' . $contributor['last'] );
+		$term = get_term_by( 'name', $name, 'pa_forfatter' );
+		foreach ( wc_get_product_terms( $this->parent->get_id(), 'pa_forfatter' ) as $own ) {
+			if ( self::without_editor_mark( $own->name ) === $name ) {
+				$term = $own;
+				break;
+			}
+		}
+		// A page without books is empty.
+		$url = $term instanceof WP_Term && $term->count ? get_term_link( $term ) : '';
+		return is_string( $url ) ? $url : '';
+	}
+
+	/**
 	 * Additional Thema codes.
 	 *
 	 * @since 0.2.0

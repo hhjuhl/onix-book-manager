@@ -3,6 +3,18 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). Until 1.0.0, a minor version may change stored data or hooks.
 
+## [0.6.1] - 2026-12-28
+
+### Added
+
+- Structured data and the row with editors link to the person's page in the shop.
+- Conversion reuses the subtitle from the plugin "Product Subtitle for WooCommerce".
+
+### Fixed
+
+- Conversion took "(red.)" after a name as the last name of an author. The person is now an editor.
+- A book disappeared from the person's page when their role was changed from author to editor.
+
 ## [0.6.0] - 2026-12-28
 
 ### Added
